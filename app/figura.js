@@ -378,9 +378,10 @@ export class Figura {
   }
 
   cuadro() {
-    // The figure keeps the professional's pace on a slow phone too (down to 4 frames a second); only a longer gap, such
-    // as the page coming back from the background, is cut so it does not jump.
-    const dt = Math.min(this.reloj.getDelta(), 0.25);
+    // The figure keeps the professional's pace on a slow phone too, down to one frame a second: the tempo matters more
+    // than a smooth movement. Only a longer gap, such as the page coming back from the background, is cut so it does
+    // not jump. (With a cut of a quarter of a second, a set of four seconds took minutes in a software renderer.)
+    const dt = Math.min(this.reloj.getDelta(), 1);
     if (this.enMarcha && this.accion) {
       this.t += dt;
       const c = this.ciclo();
