@@ -49,7 +49,7 @@ export const PESTANAS = [['#', 'Nueva rutina', 'mas'], ['#personas', 'Personas',
 // It can be installed, and its worker (sw.js) keeps it for when there is no connection.
 export const INSTALABLE = true;
 // Oksigenia signs every website it makes (shared/sitios-publicos.md): the line with its link.
-export const firma = () => t('Jepyso · un producto de <a href="https://oksigenia.com">Oksigenia</a>');
+export const firma = () => t('Jepyso, un producto de <a href="https://oksigenia.com">Oksigenia</a>');
 
 // The steps on top of the builder: the key, the name and what is done of each.
 export const etapasArmar = (b) => [
@@ -111,9 +111,9 @@ export const alAbrir = async () => {};
 export const alGuardar = () => {};
 export const avisoPersona = () => '';
 // Where a day above the acceptable discomfort will show.
-export const destinoMarca = (quien) => t('saldrá marcado en el resumen que le mandes a {quien}', { quien });
+export const destinoMarca = (quien) => t('saldrá marcado en el resumen que le envíes a {quien}', { quien });
 // The card with what is done: the way it goes back to the professional; with nothing done yet, no way.
-export const tarjetaEnviar = (r, quien) => (r.o ? '' : `<p>${t('Mándaselo a {quien}: así ve cómo te va y te ajusta la rutina.', { quien })}</p>
+export const tarjetaEnviar = (r, quien) => (r.o ? '' : `<p>${t('Envíaselo a {quien}: así ve cómo te va y te ajusta la rutina.', { quien })}</p>
         <div class="dos-botones"><button type="button" class="boton secundario" data-r="mandar" data-canal="wa">${ICONO.whatsapp}WhatsApp</button>
         <button type="button" class="boton secundario" data-r="mandar" data-canal="tg">${ICONO.telegram}Telegram</button></div>`);
 export const tarjetaSinNada = () => '';
@@ -135,14 +135,14 @@ export function pieFin(r) {
         <button type="button" class="boton${r.u ? ' fantasma' : ''}" data-r="volver">${t('Volver a la rutina')}</button>
         ${tarjetaAMano()}`;
   }
-  return `<button type="button" class="boton" data-r="mandar" data-canal="wa">${ICONO.whatsapp}${t('Mandar por WhatsApp')}</button>
-        <button type="button" class="boton" data-r="mandar" data-canal="tg">${ICONO.telegram}${t('Mandar por Telegram')}</button>
+  return `<button type="button" class="boton" data-r="mandar" data-canal="wa">${ICONO.whatsapp}${t('Enviar por WhatsApp')}</button>
+        <button type="button" class="boton" data-r="mandar" data-canal="tg">${ICONO.telegram}${t('Enviar por Telegram')}</button>
         <button type="button" class="boton fantasma" data-r="volver">${t('Volver a la rutina')}</button>
         ${tarjetaAMano()}`;
 }
-export const textoFin = (r) => (r.o ? t('Queda apuntado en tu teléfono.') : r.de ? t('Mándale a {de} cómo te ha ido.', { de: esc(r.de) }) : '');
+export const textoFin = (r) => (r.o ? t('Queda apuntado en tu teléfono.') : r.de ? t('Cuéntale a {de} cómo te ha ido.', { de: esc(r.de) }) : '');
 // Leaving halfway: what happens with what was done.
-export const textoDejar = () => t('Lo que has hecho se guarda y puedes mandarlo.');
+export const textoDejar = () => t('Lo que has hecho se guarda y puedes enviarlo.');
 // The browser's storage is full: said once, with what to do.
 export const textoSinSitio = () => t(SIN_SITIO);
 // The taps on what this module paints in the routine: true when the tap was one of them.
@@ -203,10 +203,10 @@ export function inicio() {
 // The help: what is asked most, and where to write. Someone who arrives from an app store finds them in the app itself.
 export function ayuda() {
   const pregunta = (p, r) => `<details class="ayuda-plegada"><summary>${p}</summary><p>${r}</p></details>`;
-  return `${pregunta(t('¿Cómo le mando una rutina a alguien?'), t('Ármala en «Nueva rutina» y pulsa «Crear enlace»: se lo mandas por WhatsApp, Telegram u otra app. Lo abre en su teléfono, sin instalar nada.'))}
-    ${pregunta(t('¿Qué hace la persona?'), t('Sigue a la figura, que lleva el ritmo, el lado y las series que pusiste. Al acabar apunta lo que hizo y la molestia que notó, y te manda su resumen con un enlace: ábrelo en este aparato y se guarda en su ficha.'))}
+  return `${pregunta(t('¿Cómo le envío una rutina a alguien?'), t('Ármala en «Nueva rutina» y pulsa «Crear enlace»: se lo envías por WhatsApp, Telegram u otra app. Lo abre en su teléfono, sin instalar nada.'))}
+    ${pregunta(t('¿Qué hace la persona?'), t('Sigue a la figura, que lleva el ritmo, el lado y las series que pusiste. Al acabar apunta lo que hizo y la molestia que notó, y te envía su resumen con un enlace: ábrelo en este aparato y se guarda en su ficha.'))}
     ${pregunta(t('¿Dónde se guardan mis fichas?'), t('En este aparato, y con un plan de pago también en tu nube (Google Drive, OneDrive o Dropbox), para tenerlas en todos tus aparatos. Desde «Personas» puedes guardar una copia en un archivo cuando quieras.'))}
-    ${pregunta(t('¿Cuántas personas caben?'), `${t('Gratis, {n} con ficha; con un plan, las que diga tu licencia. Las rutinas se mandan igual a cualquiera, con ficha o sin ella.', { n: LIMITE_GRATIS })} ${ampliarPlan()}`)}
+    ${pregunta(t('¿Cuántas personas caben?'), `${t('Gratis, {n} con ficha; con un plan, las que diga tu licencia. Las rutinas se envían igual a cualquiera, con ficha o sin ella.', { n: LIMITE_GRATIS })} ${ampliarPlan()}`)}
     ${pregunta(t('¿Cómo activo mi licencia?'), t('Abre el enlace que te llegó con ella, o pégala en «Personas», en «¿Tienes una licencia de Jepyso?». Después conecta tu nube con la cuenta de la licencia.'))}
     ${pregunta(t('¿Se puede cambiar la voz?'), t('Sí: al abrir su rutina, cada persona elige voz de mujer, voz de hombre o sin voz.'))}
     <section class="ayuda-contacto">
@@ -246,7 +246,7 @@ export function bandaArmar(b) {
   return `<section class="primer-uso" aria-labelledby="primer-uso-t">
     <h2 id="primer-uso-t">${t('Así funciona')}</h2>
     <ol class="camino">
-      <li>${t('<strong>Armas la rutina</strong> y se la mandas por WhatsApp o Telegram.')}</li>
+      <li>${t('<strong>Armas la rutina</strong> y se la envías por WhatsApp o Telegram.')}</li>
       <li>${t('<strong>La persona la hace</strong> en su teléfono, con la figura, sin instalar nada.')}</li>
       <li>${t('<strong>Te vuelve su resumen</strong>: lo que hizo y la molestia que notó.')}</li>
     </ol>
@@ -271,7 +271,7 @@ const enlaceMensaje = (canal, texto, url) =>
 // The phone's own share sheet, where there is one: SMS, e-mail, Signal or whatever the professional uses besides
 // WhatsApp and Telegram. Where there is none (most computers), the button is not shown.
 const hayCompartir = () => typeof navigator.share === 'function';
-const botonCompartir = (h) => (hayCompartir() ? `<button type="button" class="boton secundario" data-${h}="compartir">${ICONO.compartir}${t('Mandar con otra app')}</button>` : '');
+const botonCompartir = (h) => (hayCompartir() ? `<button type="button" class="boton secundario" data-${h}="compartir">${ICONO.compartir}${t('Compartir con otra app')}</button>` : '');
 async function compartir(texto, url) {
   try {
     await navigator.share({ text: texto, url });
@@ -298,7 +298,7 @@ export function invitacion(r, donde) {
     : `<a class="boton secundario" href="${web().inicio}" target="_blank" rel="noopener">${t('Conoce Jepyso')}</a>`;
   return `<section class="tarjeta invitacion-pro invitacion-${donde}" aria-labelledby="${titulo}">
       <h3 id="${titulo}">${t('¿Eres profesional?')}</h3>
-      <p>${t('Con Jepyso mandas rutinas como esta a tus pacientes, clientes o alumnos. Cada uno la hace en su teléfono, siguiendo a la figura, y tú ves cómo le va. Gratis para empezar.')}</p>
+      <p>${t('Con Jepyso envías rutinas como esta a tus pacientes, clientes o alumnos. Cada uno la hace en su teléfono, siguiendo a la figura, y tú ves cómo le va. Gratis para empezar.')}</p>
       ${ir}
     </section>`;
 }
@@ -312,7 +312,7 @@ function camposPara(b) {
         <div class="campo"><label for="de">${t('Tu nombre o el de tu consulta')}</label><input id="de" data-accion="de" autocomplete="off" value="${esc(b.de)}"></div>
         <div class="campo"><label for="volver">${t('Tu página (si quieres)')}</label><input id="volver" data-accion="volver" type="url" inputmode="url" autocomplete="url" placeholder="https://" value="${esc(b.volver)}"></div>
       </div>
-      <p class="ayuda">${t('Para ponerla en tu web, tu blog o tus redes. Quien la abra la hace en su teléfono y no te manda nada. Con tu página, al terminar le sale un enlace para volver a ella.')}</p>
+      <p class="ayuda">${t('Para ponerla en tu web, tu blog o tus redes. Quien la abra la hace en su teléfono y no te envía nada. Con tu página, al terminar le sale un enlace para volver a ella.')}</p>
       <p class="ayuda aviso-volver" aria-live="polite">${b.volver.trim() && !direccionVuelta(b.volver.trim()) ? t('La página tiene que empezar por https://') : ''}</p>`;
   }
   return `<div class="campos">
@@ -408,8 +408,8 @@ export async function entregar(b, rutina, empezarOtra = null) {
       : t('No se guarda en una ficha: ya tienes {n} personas con ficha, el máximo de la versión gratis. La rutina va igual en el enlace.', lleno)} ${ampliarPlan()}</p>` : ''}
     <figure class="burbuja"><figcaption>${nombre ? t('Así le llega a {nombre}', { nombre }) : t('Así llega')}</figcaption><p>${esc(mensaje)} <span class="burbuja-enlace">${esc(location.host)}/…</span></p></figure>
     <div class="hoja-mandar">
-      <a class="boton" href="${esc(enlaceMensaje('wa', mensaje, url))}" target="_blank" rel="noopener">${ICONO.whatsapp}${t('Mandar por WhatsApp')}</a>
-      <a class="boton" href="${esc(enlaceMensaje('tg', mensaje, url))}" target="_blank" rel="noopener">${ICONO.telegram}${t('Mandar por Telegram')}</a>
+      <a class="boton" href="${esc(enlaceMensaje('wa', mensaje, url))}" target="_blank" rel="noopener">${ICONO.whatsapp}${t('Enviar por WhatsApp')}</a>
+      <a class="boton" href="${esc(enlaceMensaje('tg', mensaje, url))}" target="_blank" rel="noopener">${ICONO.telegram}${t('Enviar por Telegram')}</a>
       ${botonCompartir('h')}
       <button type="button" class="boton secundario" data-h="copiar">${t('Copiar enlace')}</button>
     </div>
@@ -420,7 +420,7 @@ export async function entregar(b, rutina, empezarOtra = null) {
     </details>
     <p class="hoja-pie">${rutina.o
       ? t('Pon el enlace en tu web, tu blog o tus redes. Quien la abra la hace en su teléfono, y lo que apunte se queda en su teléfono. Todo va dentro del enlace: no pasa por ningún servidor de Oksigenia.')
-      : t('Cuando la haga, te mandará su resumen: ábrelo en este aparato y se guarda en su ficha. Todo va dentro del enlace: no pasa por ningún servidor de Oksigenia.')}</p>
+      : t('Cuando la haga, te enviará su resumen: ábrelo en este aparato y se guarda en su ficha. Todo va dentro del enlace: no pasa por ningún servidor de Oksigenia.')}</p>
     ${empezarOtra ? `<button type="button" class="boton secundario hoja-otra" data-h="otra">${t('Hecho: empezar otra rutina')}</button>` : ''}`;
   document.body.appendChild(dialogo);
   const volverA = document.activeElement;
@@ -863,7 +863,7 @@ function vistaPersonas() {
     const ul = app.querySelector('.lista-personas');
     ul.innerHTML = todas.length
       ? lista.map(filaPersona).join('') || `<li class="vacio">${t('Nadie con ese nombre.')}</li>`
-      : `<li class="vacio">${t('Todavía no hay nadie. Cuando mandes una rutina con el nombre de la persona, aparece aquí con su ficha.')}</li>`;
+      : `<li class="vacio">${t('Todavía no hay nadie. Cuando envíes una rutina con el nombre de la persona, aparece aquí con su ficha.')}</li>`;
   };
   app.innerHTML = `<div class="personas">
     ${barraApp(t('Personas'), { accion: botonNueva })}
@@ -872,7 +872,7 @@ function vistaPersonas() {
       <div class="hueco-capacidad"></div>
       ${valesEnMarcha() ? seccionCuenta() : ''}
       <ul class="lista-personas"></ul>
-      <details class="ayuda-plegada"><summary>${t('Cómo funciona')}</summary><p>${t('Cada rutina que mandas y cada resumen que te devuelven quedan en la ficha de su persona. Se guardan en este aparato; con una copia te las llevas a otro.')}</p></details>
+      <details class="ayuda-plegada"><summary>${t('Cómo funciona')}</summary><p>${t('Cada rutina que envías y cada resumen que te devuelven quedan en la ficha de su persona. Se guardan en este aparato; con una copia te las llevas a otro.')}</p></details>
       ${licenciaAnulada() ? `${seccionNube()}${seccionLicencia()}` : esDePago() || licenciaPendiente() ? seccionNube() : seccionLicencia()}
       <section class="general copia">
         <h2>${t('Copia')}</h2>
@@ -1064,7 +1064,7 @@ function vistaPersona(id) {
       <div class="persona-ficha">
       ${callado ? `<section class="general sin-noticias" aria-labelledby="sin-noticias">
         <h2 id="sin-noticias">${tn(callado.dias, '{n} día sin noticias', '{n} días sin noticias')}</h2>
-        <p>${t('Le mandaste la rutina el {fecha} y todavía no te ha llegado nada. Las dos primeras semanas son las que más cuestan: es buen momento para preguntarle qué tal va.', { fecha: fechaLarga(callado.f) })}</p>
+        <p>${t('Le enviaste la rutina el {fecha} y todavía no te ha llegado nada. Las dos primeras semanas son las que más cuestan: es buen momento para preguntarle qué tal va.', { fecha: fechaLarga(callado.f) })}</p>
         <div class="botones">
           <a class="boton" href="${esc(enlaceMensaje('wa', textoCallado, urlCallado))}" target="_blank" rel="noopener">${ICONO.whatsapp}${t('Escribirle por WhatsApp')}</a>
           <a class="boton secundario" href="${esc(enlaceMensaje('tg', textoCallado, urlCallado))}" target="_blank" rel="noopener">${ICONO.telegram}${t('Por Telegram')}</a>
@@ -1077,8 +1077,8 @@ function vistaPersona(id) {
       </section>
       ${tablaSemanas(p)}
       <section class="general mandadas">
-        <h2>${t('Rutinas que le has mandado')}</h2>
-        ${p.rutinas.length ? '' : `<p class="ayuda">${t('Ninguna desde este navegador. Las que le mandes con su nombre se apuntan aquí.')}</p>`}
+        <h2>${t('Rutinas que le has enviado')}</h2>
+        ${p.rutinas.length ? '' : `<p class="ayuda">${t('Ninguna desde este navegador. Las que le envíes con su nombre se apuntan aquí.')}</p>`}
         <ul class="rutinas-mandadas">${[...p.rutinas]
           .reverse()
           .map((r) => `<li>
@@ -1096,7 +1096,7 @@ function vistaPersona(id) {
       </div>
       <section class="lo-hecho">
         <h2>${t('Lo que ha hecho')}</h2>
-        ${dias.length ? dias.map((d) => resumenDia(d, tope)).join('') : `<p class="vacio">${t('Aún no te ha mandado ningún resumen. Cuando lo abras, se guarda aquí.')}</p>`}
+        ${dias.length ? dias.map((d) => resumenDia(d, tope)).join('') : `<p class="vacio">${t('Aún no te ha enviado ningún resumen. Cuando lo abras, se guarda aquí.')}</p>`}
       </section>
     </div>
   </div>`;

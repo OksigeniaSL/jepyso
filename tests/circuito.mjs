@@ -95,7 +95,7 @@ try {
   await pagina.waitForSelector('.rutina .pie');
   const fin = await pagina.textContent('.rutina');
   comprobar(fin.includes('Rutina de hoy, completa'), 'no termina con la rutina completa');
-  comprobar(!(await pagina.locator('[data-r="mandar"]').count()) && !fin.includes('Mándale'), 'publicada: ofrece mandar el resumen');
+  comprobar(!(await pagina.locator('[data-r="mandar"]').count()) && !fin.includes('Cuéntale'), 'publicada: ofrece enviar el resumen');
   const vuelta = pagina.locator('a.boton', { hasText: 'Volver a abakinesis.com' });
   comprobar((await vuelta.count()) === 1 && (await vuelta.getAttribute('href')) === 'https://abakinesis.com/articulos/fuerza/', 'no hay enlace para volver al artículo');
   const dia = await pagina.evaluate(() => {

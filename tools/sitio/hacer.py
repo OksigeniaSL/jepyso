@@ -21,7 +21,7 @@ SITIO = 'https://jepyso.com'
 PLAY = 'https://play.google.com/store/apps/details?id=com.oksigenia.jepyso'  # the Android app (a TWA of APP)
 INDEXNOW = 'a82c52154787ee1d911b4ccb67a68f07'
 ACTUALIZADO = {'es': '16 de noviembre de 2026', 'en': '16 November 2026'}
-PANEL_V = '0.12.0'
+PANEL_V = '0.13.0'
 
 # --- The company, as in oksigenia.com's legal notice.
 EMPRESA = {
@@ -40,10 +40,10 @@ RUTAS = {
 }
 PIE = {
     'es': {'precios_corto': 'Precios', 'precios': 'Planes y precios', 'privacidad': 'Privacidad', 'condiciones': 'Condiciones de uso', 'aviso': 'Aviso legal', 'acceso': 'Accesibilidad',
-           'firma': 'Jepyso · un producto de Oksigenia', 'sello': 'Comprueba la seguridad de esta web', 'oscuro': 'Modo oscuro', 'otra': 'English', 'abrir': 'Abrir la app',
+           'firma': 'Jepyso, un producto de Oksigenia', 'sello': 'Comprueba la seguridad de esta web', 'oscuro': 'Modo oscuro', 'otra': 'English', 'abrir': 'Abrir la app',
            'redes': 'Oksigenia en las redes', 'en_red': 'Oksigenia en {red}'},
     'en': {'precios_corto': 'Pricing', 'precios': 'Plans and pricing', 'privacidad': 'Privacy', 'condiciones': 'Terms of use', 'aviso': 'Legal notice', 'acceso': 'Accessibility',
-           'firma': 'Jepyso · an Oksigenia product', 'sello': 'Check this website’s security', 'oscuro': 'Dark mode', 'otra': 'Español', 'abrir': 'Open the app',
+           'firma': 'Jepyso, an Oksigenia product', 'sello': 'Check this website’s security', 'oscuro': 'Dark mode', 'otra': 'Español', 'abrir': 'Open the app',
            'redes': 'Oksigenia on social media', 'en_red': 'Oksigenia on {red}'},
 }
 
@@ -75,7 +75,7 @@ def redes(lengua):
 
 # --- How the page shows when shared (WhatsApp, Telegram, X…): the card of each language, drawn by tarjeta.mjs.
 TARJETA_ALT = {
-    'es': 'La figura de Jepyso hace un puente de glúteo en un estudio de escayola, junto al titular «La rutina que mandas, al ritmo que mandas»',
+    'es': 'La figura de Jepyso hace un puente de glúteo en un estudio de escayola, junto al titular «La rutina que envías, al ritmo que marcas»',
     'en': 'Jepyso’s figure doing a glute bridge in a plaster studio, beside the headline “The routine you set, at the pace you set”',
 }
 LOCALE = {'es': 'es_ES', 'en': 'en_GB'}
@@ -170,7 +170,7 @@ def pagina(lengua, clave, titulo, descripcion, cuerpo, hermana):
     <div class="pie-oksigenia">
       <div class="oksigenia">
         <a class="oksigenia-marca" href="https://oksigenia.com{'/en' if lengua == 'en' else ''}" aria-label="Oksigenia">{LOGO_OKSIGENIA}<span aria-hidden="true">OKSIGENIA</span></a>
-        <p class="firma"><a href="https://oksigenia.com{'/en' if lengua == 'en' else ''}">{p['firma']}</a><span class="separa" aria-hidden="true">·</span><a href="mailto:{CORREO_OKSIGENIA}">{CORREO_OKSIGENIA}</a><span class="separa" aria-hidden="true">·</span><a href="https://checker.oksigenia.com/sello/jepyso.com/">{p['sello']}</a></p>
+        <p class="firma"><a href="https://oksigenia.com{'/en' if lengua == 'en' else ''}">{p['firma']}</a><a href="mailto:{CORREO_OKSIGENIA}">{CORREO_OKSIGENIA}</a><a href="https://checker.oksigenia.com/sello/jepyso.com/">{p['sello']}</a></p>
       </div>
       {redes(lengua)}
     </div>
@@ -209,7 +209,7 @@ PRECIOS = {
         <li>La licencia es de por vida: no caduca ni se renueva.</li>
         <li>Las versiones nuevas y las mejoras van incluidas, sin pagar más, mientras Jepyso se mantenga.</li>
         <li>Jepyso puede dejar de mantenerse algún día. Su código es libre, así que quien quiera puede seguirlo, y tu licencia sigue funcionando con la última versión publicada.</li>
-        <li>Si cambias de cuenta o de nube, escríbenos a <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a> y te mandamos la licencia para la cuenta nueva. Las fichas se llevan con el archivo de copia.</li>
+        <li>Si cambias de cuenta o de nube, escríbenos a <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a> y te enviamos la licencia para la cuenta nueva. Las fichas se llevan con el archivo de copia.</li>
         <li>El pago lo procesa Stripe: Oksigenia no ve los datos de tu tarjeta.</li>
         <li>El uso de Jepyso se rige por sus <a href="/condiciones/">condiciones de uso</a>, y los datos, por su <a href="/privacidad/">política de privacidad</a>.</li>
       </ul>
@@ -290,17 +290,17 @@ CATALOGO, NOMBRES_EJ, INGLES_EJ, TOTAL_EJ = catalogo_datos()
 
 T = {
     'es': {
-        'titulo': 'Jepyso · Rutinas de ejercicio que se mandan por un enlace',
-        'desc': 'Arma la rutina de ejercicios de cada persona y mándasela por un enlace. La hace en su teléfono siguiendo a una figura en 3D, a tu ritmo, sin instalar nada.',
-        'h1': 'La rutina que mandas, al ritmo que mandas',
-        'entradilla': 'Arma la rutina de cada persona y mándasela por un enlace. La hace en su teléfono siguiendo a esta figura, que sube, mantiene y baja al ritmo que pones, del lado que toca y serie tras serie. Sin instalar nada y sin crear cuentas.',
+        'titulo': 'Jepyso · Rutinas de ejercicio que se envían por un enlace',
+        'desc': 'Arma la rutina de ejercicios de cada persona y envíasela por un enlace. La hace en su teléfono siguiendo a una figura en 3D, a tu ritmo, sin instalar nada.',
+        'h1': 'La rutina que envías, al ritmo que marcas',
+        'entradilla': 'Arma la rutina de cada persona y envíasela por un enlace. La hace en su teléfono siguiendo a esta figura, que sube, mantiene y baja al ritmo que pones, del lado que toca y serie tras serie. Sin instalar nada y sin crear cuentas.',
         'empezar': 'Empezar gratis', 'ver_planes': 'Ver los planes',
         'escena': 'La figura de Jepyso haciendo los ejercicios de una rutina de ejemplo',
         'pasos': [
             ('01 · Arma', 'Arma la rutina', 'Para fisioterapia, entrenamiento, Educación Física o un centro de mayores, en cualquier sitio. Elige entre más de cien ejercicios, por zona, por músculo o por nombre, con los programas Otago y Vivifrail dentro. Pon las series o las vueltas de un circuito, las repeticiones, cuánto sube, cuánto mantiene, cuánto baja, el lado y la molestia que aceptas. La figura te enseña cómo lo hará.'),
-            ('02 · Manda', 'Mándala por un enlace', 'Por WhatsApp, por Telegram, por correo o con un código QR en la consulta. La rutina va dentro del enlace: la persona solo tiene que abrirlo. No instala nada, no se crea una cuenta y no paga.', 'Quien sabe abrir un WhatsApp sabe abrir su rutina. No hace falta más.'),
+            ('02 · Envía', 'Envíala por un enlace', 'Por WhatsApp, por Telegram, por correo o con un código QR en la consulta. La rutina va dentro del enlace: la persona solo tiene que abrirlo. No instala nada, no se crea una cuenta y no paga.', 'Quien sabe abrir un WhatsApp sabe abrir su rutina. No hace falta más.'),
             ('03 · Hace', 'La hace con la figura', 'La figura cumple la pauta: la fase en grande, la cuenta atrás, un sonido y una vibración en cada repetición, y una voz que guía, la de Mira o la de Altair, a elegir. Sin conexión, una vez abierta.'),
-            ('04 · Vuelve', 'Te devuelve lo que hizo', 'Al acabar apunta lo que hizo y la molestia que notó, y te lo manda en otro enlace. Lo ves en su ficha, día a día y semana a semana. Quien no te ha mandado nada en dos semanas te sale a la vista, con el mensaje listo para escribirle.'),
+            ('04 · Vuelve', 'Te devuelve lo que hizo', 'Al acabar apunta lo que hizo y la molestia que notó, y te lo envía en otro enlace. Lo ves en su ficha, día a día y semana a semana. Quien no te ha enviado nada en dos semanas te sale a la vista, con el mensaje listo para escribirle.'),
         ],
         'pauta': {'puente': 'Tu pauta · puente de glúteo · 2 × 10', 'silla': 'Tu pauta · levantarse de la silla · 2 × 8',
                   'hombro': 'Tu pauta · rotación externa con banda · lado derecho'},
@@ -321,7 +321,7 @@ T = {
         'datos_e': 'Tus datos, contigo', 'datos_h': 'Oksigenia no recibe nada',
         'datos_p': 'Ni la rutina, ni lo que hace la persona, ni sus molestias: Jepyso no tiene servidor de datos.',
         'tu_tel': ('Tu teléfono', 'Tus fichas, y con un plan, también en tu nube'),
-        'su_tel': ('Su teléfono', 'Lo que apunta se queda ahí hasta que te lo manda'),
+        'su_tel': ('Su teléfono', 'Lo que apunta se queda ahí hasta que te lo envía'),
         'ida': 'La rutina, dentro del enlace', 'vuelta': 'Lo que hizo, en otro enlace',
         'nada': '<a href="/privacidad/">Así lo cuenta la política de privacidad.</a>',
         'una_vez': 'una vez',
@@ -335,7 +335,7 @@ T = {
                    ('Centro', '149 €', 300, 'Las fichas de hasta <b>300 personas</b>, en tu nube y en todos tus aparatos.', 'Ver Centro', '/precios/', '')],
         'planes_nota': 'Pago único, de por vida, sin cuotas y con las mejoras incluidas. Para quien hace la rutina, siempre gratis. <a href="/precios/">Todo sobre los planes</a>',
         'centro': ('En tu centro', 'Dentro de la plataforma del centro', 'Para colegios, universidades y centros de formación: las rutinas, como una actividad más del curso, con su gente y sus grupos.', 'Escríbenos'),
-        'cierre': 'Manda la primera rutina hoy', 'abrir': 'Abrir la app', 'play': 'Descárgala en Google Play',
+        'cierre': 'Envía la primera rutina hoy', 'abrir': 'Abrir la app', 'play': 'Descárgala en Google Play',
     },
     'en': {
         'titulo': 'Jepyso · Exercise routines sent as a link',
@@ -572,20 +572,20 @@ def texto_legal(titulo, actualizado, bloques):
 
 PRIVACIDAD = {
     'es': ('Política de privacidad de Jepyso', f'Última actualización: {ACTUALIZADO["es"]}.', [
-        '<p>Jepyso es una aplicación de Oksigenia SL (ver el <a href="/aviso-legal/">aviso legal</a>). Con ella, un profesional del ejercicio arma rutinas y se las manda a cada persona por un enlace; la persona las hace en su móvil siguiendo a una figura en 3D.</p>',
+        '<p>Jepyso es una aplicación de Oksigenia SL (ver el <a href="/aviso-legal/">aviso legal</a>). Con ella, un profesional del ejercicio arma rutinas y se las envía a cada persona por un enlace; la persona las hace en su móvil siguiendo a una figura en 3D.</p>',
         '<h2>Oksigenia no guarda tus datos</h2>',
         '<p>Jepyso no tiene servidor de datos: todo lo que maneja se queda en tus aparatos o en tu propia nube. Un servidor de Oksigenia lleva solo dos cosas, sin saber qué hay en tus fichas: la cuenta de las fichas gratis de cada profesional y si cada licencia de pago sigue vigente.</p>',
         '<ul>',
-        '<li><strong>Las rutinas</strong> viajan dentro del enlace que manda el profesional. Al abrirlo, esa parte del enlace no llega a ningún servidor: la lee el navegador de quien lo abre. Mientras va de un aparato a otro, viaja como cualquier mensaje de la aplicación con la que se manda (WhatsApp, Telegram u otra), con las condiciones de esa aplicación.</li>',
-        '<li><strong>Lo que apunta la persona</strong> (repeticiones, molestia y, si quiere, una nota) se guarda en su navegador y, si quiere, se lo manda al profesional por WhatsApp o Telegram, como un enlace más.</li>',
+        '<li><strong>Las rutinas</strong> viajan dentro del enlace que envía el profesional. Al abrirlo, esa parte del enlace no llega a ningún servidor: la lee el navegador de quien lo abre. Mientras va de un aparato a otro, viaja como cualquier mensaje de la aplicación con la que se envía (WhatsApp, Telegram u otra), con las condiciones de esa aplicación.</li>',
+        '<li><strong>Lo que apunta la persona</strong> (repeticiones, molestia y, si quiere, una nota) se guarda en su navegador y, si quiere, se lo envía al profesional por WhatsApp o Telegram, como un enlace más.</li>',
         '<li><strong>Las fichas del profesional</strong> (personas, rutinas, seguimiento y plantillas) se guardan en su navegador. Puede guardar una copia en un archivo cuando quiera.</li>',
-        '<li><strong>Las fichas de la versión gratis</strong> van con la cuenta de Google del profesional, hasta cinco por cuenta. Al entrar con Google, el navegador recibe de Google una prueba de qué cuenta es y se la manda al servidor de Jepyso, que la comprueba con Google y apunta solo una huella de la cuenta (un código del que no se puede sacar la dirección de correo) y el código al azar de cada ficha. No guarda el correo, el nombre ni nada de lo que hay dentro de las fichas: los nombres de tus personas, sus rutinas y sus resúmenes se quedan en tu navegador. Al borrar una ficha, su código se borra también del servidor. Con la versión de pago no hace falta.</li>',
+        '<li><strong>Las fichas de la versión gratis</strong> van con la cuenta de Google del profesional, hasta cinco por cuenta. Al entrar con Google, el navegador recibe de Google una prueba de qué cuenta es y se la envía al servidor de Jepyso, que la comprueba con Google y apunta solo una huella de la cuenta (un código del que no se puede sacar la dirección de correo) y el código al azar de cada ficha. No guarda el correo, el nombre ni nada de lo que hay dentro de las fichas: los nombres de tus personas, sus rutinas y sus resúmenes se quedan en tu navegador. Al borrar una ficha, su código se borra también del servidor. Con la versión de pago no hace falta.</li>',
         '<li><strong>En tu nube</strong> (versión de pago), las fichas se guardan además en una carpeta «Jepyso» de la nube del propio profesional: Google Drive, Dropbox o OneDrive, la que elija. Jepyso solo pide permiso para esa carpeta y no puede ver ni tocar el resto: a Google, el de los archivos que crea la propia app (<code>https://www.googleapis.com/auth/drive.file</code>); a Dropbox, el de la carpeta de la app («Aplicaciones/Jepyso») y los datos básicos de la cuenta; a Microsoft, el de la carpeta de la app en OneDrive (<code>Files.ReadWrite.AppFolder</code>) y el perfil básico (<code>User.Read</code>). Para comprobar la licencia de la versión de pago, lee la dirección de la cuenta con la que se conecta la nube y la compara, en el propio navegador, con la de la licencia. La conexión se hace desde el navegador, directamente entre tu aparato y el servicio, y el permiso dura poco y no se guarda. Puedes quitárselo cuando quieras en la configuración de tu cuenta (en Google, «Seguridad», «Aplicaciones de terceros»; en Dropbox, «Configuración», «Aplicaciones conectadas»; en Microsoft, en <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a> o, con una cuenta del trabajo, en «Mis aplicaciones»); tus archivos siguen siendo tuyos y puedes borrarlos desde tu nube.</li>',
-        '<li><strong>La licencia de pago</strong>: cada vez que la app sincroniza con tu nube, pregunta al servidor de Jepyso si tu licencia sigue vigente. Solo le manda el número de la licencia; nada de tus fichas.</li>',
+        '<li><strong>La licencia de pago</strong>: cada vez que la app sincroniza con tu nube, pregunta al servidor de Jepyso si tu licencia sigue vigente. Solo le envía el número de la licencia; nada de tus fichas.</li>',
         '<li><strong>El recordatorio en el calendario</strong> es un archivo que se hace en tu teléfono y abre tu propio calendario; no pasa por ningún servidor.</li>',
-        '<li><strong>La voz</strong> que guía la serie son grabaciones que vienen con la app, con voz de mujer o de hombre, a elegir; si una no está a mano, la dice una voz del propio teléfono. Lo que dice no se manda a ninguna parte.</li>',
+        '<li><strong>La voz</strong> que guía la serie son grabaciones que vienen con la app, con voz de mujer o de hombre, a elegir; si una no está a mano, la dice una voz del propio teléfono. Lo que dice no se envía a ninguna parte.</li>',
         '<li><strong>La app de Android</strong> es esta misma web, empaquetada: guarda lo mismo, en el mismo sitio, y no pide permisos del teléfono.</li>',
-        '<li><strong>Si compras una licencia</strong>, el pago lo procesa Stripe: Oksigenia no ve los datos de tu tarjeta. Guardamos lo que hace falta para mandarte la licencia y la factura: tu nombre, tu correo y el de la cuenta de la nube de la licencia.</li>',
+        '<li><strong>Si compras una licencia</strong>, el pago lo procesa Stripe: Oksigenia no ve los datos de tu tarjeta. Guardamos lo que hace falta para enviarte la licencia y la factura: tu nombre, tu correo y el de la cuenta de la nube de la licencia.</li>',
         '<li><strong>Para borrar lo que guarda el servidor</strong> de la versión gratis (la huella de tu cuenta y el código de cada ficha), borra tus fichas en la app o escríbenos a <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a>.</li>',
         '</ul>',
         '<h2>Uso de los datos de Google</h2>',
@@ -621,11 +621,11 @@ PRIVACIDAD = {
 
 CONDICIONES = {
     'es': ('Condiciones de uso de Jepyso', f'Última actualización: {ACTUALIZADO["es"]}.', [
-        '<p>Jepyso es una aplicación de Oksigenia SL (ver el <a href="/aviso-legal/">aviso legal</a>). Con ella, un profesional del ejercicio arma rutinas y se las manda a cada persona por un enlace; la persona las hace en su móvil siguiendo a una figura en 3D. Al usar Jepyso aceptas estas condiciones.</p>',
-        '<h2>Quién decide la rutina</h2><p>La rutina de cada persona la decide su profesional: los ejercicios, el ritmo, las series y la molestia que se acepta. Jepyso es la herramienta con la que la manda y la sigue; no diagnostica, no receta y no sustituye al profesional.</p>',
-        '<h2>Si haces una rutina</h2><p>Hazla como te la mandó tu profesional. Si notas una molestia mayor de la acordada, para y cuéntaselo. Para y avisa a quien te dio la rutina si notas un dolor fuerte o distinto del de siempre, mareo, dolor en el pecho, falta de aire, u hormigueo o dolor que baja por un brazo o una pierna. No hace falta cuenta ni instalar nada, y la rutina no cuesta nada a quien la hace.</p>',
-        '<h2>Si mandas rutinas</h2><p>Las rutinas que mandas y lo que apuntas de cada persona son tuyos, y eres tú quien responde de ellos ante tus pacientes o clientes. Jepyso los guarda en tu navegador y, en la versión de pago, en tu propia nube (Google Drive, Dropbox o OneDrive); Oksigenia no los recibe (ver la <a href="/privacidad/">política de privacidad</a>). Haz copia de vez en cuando: si borras los datos del navegador y no tienes copia ni nube conectada, se pierden.</p>',
-        '<h2>Versión gratuita y versión de pago</h2><p>Mandar rutinas por un enlace es gratis, y la versión gratis guarda las fichas de hasta cinco personas por cuenta de Google. La versión de pago añade, entre otras cosas, las fichas de más personas, según el plan, guardadas en tu nube; se activa con una licencia personal, ligada a la cuenta de tu nube, y su precio y lo que incluye se indican al contratarla.</p>',
+        '<p>Jepyso es una aplicación de Oksigenia SL (ver el <a href="/aviso-legal/">aviso legal</a>). Con ella, un profesional del ejercicio arma rutinas y se las envía a cada persona por un enlace; la persona las hace en su móvil siguiendo a una figura en 3D. Al usar Jepyso aceptas estas condiciones.</p>',
+        '<h2>Quién decide la rutina</h2><p>La rutina de cada persona la decide su profesional: los ejercicios, el ritmo, las series y la molestia que se acepta. Jepyso es la herramienta con la que la envía y la sigue; no diagnostica, no receta y no sustituye al profesional.</p>',
+        '<h2>Si haces una rutina</h2><p>Hazla como te la indicó tu profesional. Si notas una molestia mayor de la acordada, para y cuéntaselo. Para y avisa a quien te dio la rutina si notas un dolor fuerte o distinto del de siempre, mareo, dolor en el pecho, falta de aire, u hormigueo o dolor que baja por un brazo o una pierna. No hace falta cuenta ni instalar nada, y la rutina no cuesta nada a quien la hace.</p>',
+        '<h2>Si envías rutinas</h2><p>Las rutinas que envías y lo que apuntas de cada persona son tuyos, y eres tú quien responde de ellos ante tus pacientes o clientes. Jepyso los guarda en tu navegador y, en la versión de pago, en tu propia nube (Google Drive, Dropbox o OneDrive); Oksigenia no los recibe (ver la <a href="/privacidad/">política de privacidad</a>). Haz copia de vez en cuando: si borras los datos del navegador y no tienes copia ni nube conectada, se pierden.</p>',
+        '<h2>Versión gratuita y versión de pago</h2><p>Enviar rutinas por un enlace es gratis, y la versión gratis guarda las fichas de hasta cinco personas por cuenta de Google. La versión de pago añade, entre otras cosas, las fichas de más personas, según el plan, guardadas en tu nube; se activa con una licencia personal, ligada a la cuenta de tu nube, y su precio y lo que incluye se indican al contratarla.</p>',
         '<h2>Los ejercicios y las figuras</h2><p>Las figuras en 3D, sus movimientos y los textos de los ejercicios son de Oksigenia SL: puedes usarlos dentro de Jepyso, pero no copiarlos para otros fines. El código de la aplicación es software libre (GNU GPL v3 o posterior) y está publicado en <a href="https://github.com/OksigeniaSL/jepyso">github.com/OksigeniaSL/jepyso</a>.</p>',
         '<h2>Cambios y disponibilidad</h2><p>Jepyso se mejora a menudo: pueden cambiar sus pantallas, sus ejercicios y estas condiciones. Si cambian estas condiciones, se actualiza la fecha de arriba. Se ofrece tal como está, y Oksigenia pone el cuidado razonable en que funcione bien.</p>',
         '<h2>Ley</h2><p>Estas condiciones se rigen por la ley española.</p>',
@@ -695,7 +695,7 @@ def llms(lengua):
     if lengua == 'es':
         return f'''# Jepyso
 
-> Rutinas de ejercicio que se mandan por un enlace. El profesional arma la rutina de cada persona y se la manda por WhatsApp, Telegram, correo o un código QR; la persona la hace en su teléfono siguiendo a una figura en 3D que sube, mantiene y baja al ritmo que le han puesto, sin instalar nada ni crear una cuenta. Gratis con las fichas de hasta 5 personas; después, un pago único de por vida, sin cuotas.
+> Rutinas de ejercicio que se envían por un enlace. El profesional arma la rutina de cada persona y se la envía por WhatsApp, Telegram, correo o un código QR; la persona la hace en su teléfono siguiendo a una figura en 3D que sube, mantiene y baja al ritmo que le han puesto, sin instalar nada ni crear una cuenta. Gratis con las fichas de hasta 5 personas; después, un pago único de por vida, sin cuotas.
 
 English version: {SITIO}/en/llms.txt
 
@@ -718,7 +718,7 @@ Y además:
 - **Funciona sin conexión** una vez abierta, también en teléfonos antiguos.
 - **La molestia, con método:** cada rutina lleva la molestia aceptable, según el modelo de control del dolor.
 - **Otago y Vivifrail, dentro:** los dos programas de referencia contra las caídas y la fragilidad en mayores, con sus cuatro niveles.
-- **El profesional ve quién se ha descolgado:** quien lleva dos semanas sin mandar nada le sale a la vista, con el mensaje listo.
+- **El profesional ve quién se ha descolgado:** quien lleva dos semanas sin enviar nada le sale a la vista, con el mensaje listo.
 - **Para un grupo:** la rutina en una pantalla grande, para una clase.
 - **Nada que imprimir, sin publicidad y sin rastreadores**, accesible (lector de pantalla, contraste, letra para dislexia) y en modo claro y oscuro.
 - **También en la plataforma del centro:** una actividad gratis para Moodle™, para academias, facultades, formación profesional, colegios y cualquier curso de Educación Física o fisioterapia.
@@ -726,9 +726,9 @@ Y además:
 ## Qué hace
 
 - **Armar la rutina.** {TOTAL_EJ} ejercicios, por zona, por músculo o por nombre. Cada uno tiene su figura en 3D, sus pasos, el error más común y una forma más fácil cuando la hay. Por zonas: {zonas}; un ejercicio puede servir para varias. El profesional pone las series (o las vueltas, si la rutina va en circuito), las repeticiones, los segundos de subida, mantenimiento y bajada, el lado, los días a la semana y la molestia que acepta. Puede guardar sus plantillas, y tiene dentro los programas Otago y Vivifrail, de cuatro niveles cada uno.
-- **Mandarla por un enlace.** La rutina va dentro del enlace: por WhatsApp, por Telegram, por correo, con la hoja de compartir del teléfono o con un código QR en la consulta. También se puede publicar en una web, un blog o las redes: quien la abre la hace en su teléfono sin mandar nada y, al terminar, tiene un enlace para volver a la página del profesional.
+- **Enviarla por un enlace.** La rutina va dentro del enlace: por WhatsApp, por Telegram, por correo, con la hoja de compartir del teléfono o con un código QR en la consulta. También se puede publicar en una web, un blog o las redes: quien la abre la hace en su teléfono sin enviar nada y, al terminar, tiene un enlace para volver a la página del profesional.
 - **Hacerla con la figura.** La fase en grande, la cuenta atrás, un sonido y una vibración en cada repetición, el otro lado en espejo y una voz grabada que guía (Mira o Altair, a elegir, o ninguna). Una vez abierta, funciona sin conexión. Un recordatorio la pone en el calendario del teléfono.
-- **Devolver lo hecho.** La persona apunta lo que hizo, la molestia de 0 a 10 y, si quiere, una nota, y se lo manda al profesional en otro enlace. Él lo ve en la ficha de cada persona, día a día y semana a semana. Quien no le ha mandado nada en dos semanas le sale a la vista, con el mensaje listo.
+- **Devolver lo hecho.** La persona apunta lo que hizo, la molestia de 0 a 10 y, si quiere, una nota, y se lo envía al profesional en otro enlace. Él lo ve en la ficha de cada persona, día a día y semana a semana. Quien no le ha enviado nada en dos semanas le sale a la vista, con el mensaje listo.
 - **La molestia, con método.** Sigue el modelo de control del dolor: cada rutina lleva la molestia aceptable. Si la persona la pasa, se le dice y el día sale marcado, y a la mañana siguiente se le pregunta cómo estaba la zona al levantarse.
 - **En grupo.** La rutina en una pantalla grande, para una clase o un grupo.
 - **Accesible.** Nombres para el lector de pantalla, panel de accesibilidad (espaciado, contraste, letra para dislexia…), y modo claro y oscuro.
@@ -743,7 +743,7 @@ Y además:
 
 ## Privacidad
 
-Jepyso no tiene servidor de datos. La rutina viaja dentro del enlace; lo que apunta la persona se queda en su teléfono hasta que lo manda; y las fichas, en el navegador del profesional o en su propia nube. Un servidor de Oksigenia lleva solo la cuenta de las fichas gratis y si cada licencia sigue vigente. Ni la app ni la web usan cookies de publicidad o de análisis, ni rastreadores. Más detalle: {u('privacidad')}
+Jepyso no tiene servidor de datos. La rutina viaja dentro del enlace; lo que apunta la persona se queda en su teléfono hasta que lo envía; y las fichas, en el navegador del profesional o en su propia nube. Un servidor de Oksigenia lleva solo la cuenta de las fichas gratis y si cada licencia sigue vigente. Ni la app ni la web usan cookies de publicidad o de análisis, ni rastreadores. Más detalle: {u('privacidad')}
 
 ## En la plataforma del centro (Moodle™)
 
@@ -751,13 +751,13 @@ Jepyso también es una actividad para Moodle™. Sirve a academias de formación
 
 - **Gratis y libre (GPL v3).** El centro la instala en su Moodle™ como cualquier otro plugin y la usa sin pagar nada. Funciona de Moodle™ 4.5 a 5.3.
 - **La rutina, como actividad del curso.** El docente la arma con el mismo constructor de la app, desde el formulario de la actividad, y la pone para toda la clase.
-- **El alumno la hace con la figura** en el teléfono o el ordenador, también desde la app oficial de Moodle™. Las sesiones se guardan solas en el curso (sin conexión, esperan y se mandan al volver) y cuentan para la finalización y la nota: el docente ve quién la ha hecho.
+- **El alumno la hace con la figura** en el teléfono o el ordenador, también desde la app oficial de Moodle™. Las sesiones se guardan solas en el curso (sin conexión, esperan y se envían al volver) y cuentan para la finalización y la nota: el docente ve quién la ha hecho.
 - **Trae una muestra de 12 ejercicios** de todo el cuerpo, que solo piden una silla, una esterilla o un apoyo.
 - Código y descarga: https://github.com/OksigeniaSL/moodle-mod_oksigeniajepyso
 
 ## Si preguntabas por…
 
-- **Una app para mandar ejercicios a tus pacientes o clientes sin que instalen nada.** Con Jepyso abren un enlace y hacen la rutina en su teléfono. Empieza gratis: {APP}
+- **Una app para enviar ejercicios a tus pacientes o clientes sin que instalen nada.** Con Jepyso abren un enlace y hacen la rutina en su teléfono. Empieza gratis: {APP}
 - **Una app de ejercicios para Android.** Jepyso está en Google Play: {PLAY}. Y en cualquier navegador, sin instalar nada: {APP}
 - **Una alternativa a las apps de ejercicios por suscripción mensual, como Physitrack o Rehab My Patient.** Jepyso se paga una sola vez ({precio['Profesional']} o {precio['Centro']}, de por vida, sin cuotas y con las versiones nuevas incluidas) y empieza gratis. Los ejercicios los hace una figura en 3D al ritmo que pones, del lado que toca, y las fichas se quedan en tu nube. Jepyso no tiene relación con esas empresas.
 - **Sustituir la hoja de ejercicios impresa.** La rutina llega por un enlace y se hace con la figura; no hay que imprimir nada.
@@ -765,7 +765,7 @@ Jepyso también es una actividad para Moodle™. Sirve a academias de formación
 - **Ejercicios con tempo (segundos de subida, mantenimiento y bajada).** La figura los cumple repetición a repetición, con la fase y la cuenta a la vista.
 - **Dosificar el ejercicio cuando hay dolor.** La molestia aceptable de cada rutina, los días marcados y la pregunta de la mañana siguiente siguen el modelo de control del dolor.
 - **Ejercicio terapéutico o entrenamiento en Moodle™, para formar a futuros profesionales.** Una actividad gratis que el centro se instala: el alumno hace las rutinas con la figura y el docente ve quién las ha hecho.
-- **Rutinas de Educación Física para casa.** El profesor las manda por un enlace, o las pone como actividad en el Moodle™ del centro y ve quién las ha hecho.
+- **Rutinas de Educación Física para casa.** El profesor las envía por un enlace, o las pone como actividad en el Moodle™ del centro y ve quién las ha hecho.
 
 ## Páginas
 

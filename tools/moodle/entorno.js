@@ -43,11 +43,11 @@ if (cm && pagina.rutina) history.replaceState(history.state, '', `${location.pat
 export const PESTANAS = [['#', 'Nueva rutina', 'mas'], ['#plantillas', 'Plantillas', 'plantillas']];
 // Moodle serves the app: nothing to install, and no worker of its own.
 export const INSTALABLE = false;
-export const firma = () => t('Jepyso · un producto de Oksigenia');
+export const firma = () => t('Jepyso, un producto de Oksigenia');
 export const avisoPestana = () => {};
 
 export const etapasArmar = (b) => [
-  ['para', t('Quién la manda'), b.de.trim()],
+  ['para', t('Quién la envía'), b.de.trim()],
   ['ejercicios', t('Ejercicios'), b.orden.length ? String(b.orden.length) : ''],
   ['ajustes', t('Ajustes'), ''],
   ['enlace', t('Actividad'), ''],
@@ -56,7 +56,7 @@ export const textosArmar = () => ({
   crear: t('Usar en la actividad'),
   molestia: t('Si alguien pasa de esa molestia, el día te sale marcado en su seguimiento.'),
 });
-export const pasoPara = (b) => `<p class="etapa-titulo" id="etapa-para-t"><b>1</b>${t('Quién la manda')}</p>
+export const pasoPara = (b) => `<p class="etapa-titulo" id="etapa-para-t"><b>1</b>${t('Quién la envía')}</p>
             <div class="campos">
               <div class="campo"><label for="de">${t('Tu nombre')}</label><input id="de" data-accion="de" autocomplete="off" value="${esc(b.de)}"></div>
             </div>

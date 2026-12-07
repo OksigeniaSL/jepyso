@@ -23,7 +23,7 @@ if (!base) {
 const PALABRAS = ['rutina', 'rutinas', 'empezar', 'ejercicio', 'ejercicios', 'serie', 'repeticiones', 'molestia', 'persona',
   'personas', 'guardar', 'guardado', 'guardada', 'ayuda', 'accesibilidad', 'volver', 'cerrar', 'para', 'con', 'sin', 'hoy',
   'ayer', 'semana', 'semanas', 'hecho', 'seguir', 'salir', 'nueva', 'nuevo', 'copiar', 'copia', 'enlace', 'ficha', 'fichas',
-  'borrar', 'todas', 'todos', 'mandar', 'pasos', 'vueltas', 'minutos', 'lado', 'derecho', 'izquierdo', 'banda', 'nada',
+  'borrar', 'todas', 'todos', 'enviar', 'pasos', 'vueltas', 'minutos', 'lado', 'derecho', 'izquierdo', 'banda', 'nada',
   'mucha', 'otra', 'otro', 'vez', 'veces', 'de', 'del', 'la', 'las', 'los', 'el', 'una', 'que', 'contacto', 'privacidad',
   'condiciones', 'en', 'al', 'lo', 'le', 'se', 'te', 'tu', 'tus', 'su', 'sus', 'mi', 'es', 'por', 'como', 'cada', 'muy', 'hasta',
   'desde', 'este', 'esta', 'esto', 'ida', 'vuelta', 'figura', 'haciendo', 'nombre', 'cuenta', 'hace', 'falta', 'quien',
@@ -345,7 +345,7 @@ try {
       await p.click('[data-h="compartir"]');
       await p.waitForTimeout(200);
       revisarTextos('mensaje de la rutina (otra app)', [String((await p.evaluate(() => window.__compartido?.text)) || '')]);
-    } else fallos.push('la hoja del enlace no ofrece «Mandar con otra app» aunque el teléfono puede compartir');
+    } else fallos.push('la hoja del enlace no ofrece «Compartir con otra app» aunque el teléfono puede compartir');
     await p.click('[data-h="copiar"]');
     await p.waitForTimeout(300);
     await revisar(p, 'enlace copiado');
@@ -622,7 +622,7 @@ try {
     await q.click('[data-r="mandar"][data-canal="wa"]');
     await q.waitForTimeout(500);
     const abierto = await q.evaluate(() => window.__abierto.at(-1) || '');
-    comprobar(abierto.includes('wa.me'), `«Mandar por WhatsApp» no abre WhatsApp (${abierto})`);
+    comprobar(abierto.includes('wa.me'), `«Enviar por WhatsApp» no abre WhatsApp (${abierto})`);
     const textoResumen = textoDe(abierto);
     revisarTextos('mensaje del resumen', [textoResumen]);
     const codResumen = /#s=(\S+)/.exec(textoResumen)?.[1];

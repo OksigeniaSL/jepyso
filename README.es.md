@@ -6,9 +6,9 @@
 [Read in English](README.md)
 
 **Rutinas de ejercicio que viajan en un enlace.** El profesional (fisioterapeuta, entrenador, profesor de Educación
-Física, centro de mayores) arma la rutina de cada persona y se la manda por un enlace o un código QR. La persona la
+Física, centro de mayores) arma la rutina de cada persona y se la envía por un enlace o un código QR. La persona la
 abre en el móvil, sin instalar nada ni crear una cuenta, y la hace siguiendo a una figura 3D que va al ritmo, del lado
-y con las series que le han mandado. Al terminar apunta las repeticiones que hizo de verdad y la molestia que notó, y
+y con las series que le han pautado. Al terminar apunta las repeticiones que hizo de verdad y la molestia que notó, y
 devuelve el resumen con otro enlace.
 
 *Jepyso* es «estirarse, desperezarse» en guaraní.
@@ -16,9 +16,9 @@ devuelve el resumen con otro enlace.
 ## Cómo funciona
 
 - **Sin servidor.** La rutina es un JSON comprimido con `deflate-raw` y escrito en base64url dentro del fragmento de
-  la dirección (`#r=…`); el resumen vuelve igual (`#s=…`). El navegador nunca manda el fragmento a un servidor, así que
+  la dirección (`#r=…`); el resumen vuelve igual (`#s=…`). El navegador nunca envía el fragmento a un servidor, así que
   la rutina solo viaja entre los dos móviles. Una rutina de tres ejercicios ocupa unos 220 caracteres y cabe en un QR.
-- **La figura hace lo que se mandó.** Un cuerpo (glTF) y un clip corto por ejercicio, con three.js. Cada fase del
+- **La figura hace lo que se pautó.** Un cuerpo (glTF) y un clip corto por ejercicio, con three.js. Cada fase del
   clip (sube, mantén, baja) se estira hasta los segundos que puso el profesional, y el otro lado es el mismo clip en
   espejo. Los músculos que trabajan se encienden en el cuerpo, y la figura se gira con el dedo.
 - **La sesión:** cuenta atrás, la fase en grande con un tono en cada fase y una vibración en cada repetición,

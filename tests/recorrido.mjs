@@ -75,7 +75,7 @@ try {
     // Oksigenia's signature at the foot of the rail: its line with the link, and «Accesibilidad», which opens the panel
     // (its styles allowed by the content policy: a refused one is a console error) and gives the focus back on Escape.
     const firma = ancho.locator('.firma-pro');
-    comprobar(await firma.isVisible() && (await firma.textContent()).includes('Jepyso · un producto de Oksigenia')
+    comprobar(await firma.isVisible() && (await firma.textContent()).includes('Jepyso, un producto de Oksigenia')
       && (await firma.locator('a').getAttribute('href')) === 'https://oksigenia.com', `${tema}: el profesional no tiene la firma de Oksigenia`);
     await firma.locator('[data-acceso]').click();
     await ancho.waitForTimeout(400);

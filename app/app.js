@@ -1346,13 +1346,13 @@ async function vistaRutina(codigo) {
     // Read below as a link that cannot be opened.
   }
   if (!r) {
-    app.innerHTML = avisoRoto(t('Este enlace no se puede abrir'), t('Suele pasar cuando el enlace se corta al copiarlo y pegarlo. Pídele a quien te lo mandó que te lo reenvíe, y ábrelo tocándolo en el mensaje, sin copiarlo.')) + firmaPersona;
+    app.innerHTML = avisoRoto(t('Este enlace no se puede abrir'), t('Suele pasar cuando el enlace se corta al copiarlo y pegarlo. Pídele a quien te lo envió que te lo reenvíe, y ábrelo tocándolo en el mensaje, sin copiarlo.')) + firmaPersona;
     return () => {};
   }
   hayVoz(); // the list of voices fills while the person reads the routine
   const ejercicios = r.e.filter((e) => EJERCICIOS[e.i]);
   if (!ejercicios.length) {
-    app.innerHTML = avisoRoto(t('Este enlace no trae ejercicios que se puedan abrir'), t('Puede que tu teléfono tenga guardada una versión anterior de Jepyso. Vuelve a abrir el enlace con conexión a internet; si sigue igual, pídele a quien te lo mandó que te lo reenvíe.')) + firmaPersona;
+    app.innerHTML = avisoRoto(t('Este enlace no trae ejercicios que se puedan abrir'), t('Puede que tu teléfono tenga guardada una versión anterior de Jepyso. Vuelve a abrir el enlace con conexión a internet; si sigue igual, pídele a quien te lo envió que te lo reenvíe.')) + firmaPersona;
     return () => {};
   }
   const clave = 'hist:' + hashCorto(codigo);
@@ -2589,7 +2589,7 @@ function vistaPlantillas() {
       <ul class="lista-plantillas-app"></ul>
       ${PROGRAMAS.length ? `<section class="programas">
         <h2>${t('Programas de referencia')}</h2>
-        <p class="ayuda">${t('Otago y Vivifrail, dos programas probados para prevenir caídas en personas mayores, con la dosis de partida de cada nivel. Se abren como una plantilla: cambia lo que haga falta antes de mandarla.')}</p>
+        <p class="ayuda">${t('Otago y Vivifrail, dos programas probados para prevenir caídas en personas mayores, con la dosis de partida de cada nivel. Se abren como una plantilla: cambia lo que haga falta antes de enviarla.')}</p>
         <ul class="lista-plantillas-app">${PROGRAMAS.map((p) => `<li class="plantilla-fila">
           <button type="button" class="plantilla-usar" data-accion="programa" data-id="${esc(p.id)}">
             <span class="nombre">${esc(t(p.nombre))}</span>
@@ -2597,7 +2597,7 @@ function vistaPlantillas() {
           </button>
         </li>`).join('')}</ul>
       </section>` : ''}
-      <details class="ayuda-plegada"><summary>${t('Cómo funciona')}</summary><p>${t('Una plantilla guarda los ejercicios y sus ajustes. Al usarla se abre una rutina nueva con ellos, para cambiar lo que haga falta y mandarla. Se guardan en este aparato.')}</p></details>
+      <details class="ayuda-plegada"><summary>${t('Cómo funciona')}</summary><p>${t('Una plantilla guarda los ejercicios y sus ajustes. Al usarla se abre una rutina nueva con ellos, para cambiar lo que haga falta y enviarla. Se guardan en este aparato.')}</p></details>
     </div>
   </div>`;
   pintarLista();

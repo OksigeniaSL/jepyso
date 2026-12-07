@@ -50,7 +50,7 @@ try {
   comprobar(decodeURIComponent(wa).includes('#r=codana') && decodeURIComponent(wa).includes('Hola, Ana'), `el mensaje de WhatsApp no lleva su saludo y su rutina (${wa})`);
   await pagina.click('.sin-noticias [data-accion="compartir"]');
   const compartido = await pagina.evaluate(() => window.compartido);
-  comprobar(compartido?.url?.endsWith('#r=codana') && compartido?.text?.startsWith('Hola, Ana'), `«Mandar con otra app» no pasa el mensaje y la rutina (${JSON.stringify(compartido)})`);
+  comprobar(compartido?.url?.endsWith('#r=codana') && compartido?.text?.startsWith('Hola, Ana'), `«Compartir con otra app» no pasa el mensaje y la rutina (${JSON.stringify(compartido)})`);
 
   await pagina.goto(`${base}/index.html?calidad=baja#persona=eva`);
   await pagina.waitForSelector('.persona-ficha');

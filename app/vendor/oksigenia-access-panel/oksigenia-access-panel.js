@@ -104,7 +104,7 @@ var TRIGGER_ICONS = {
   porthole: UNIVERSAL_GLYPH
 };
 var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-var COLORBLIND_FILTERS_SVG = '<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true"><defs><filter id="oks-filter-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter><filter id="oks-filter-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter><filter id="oks-filter-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter></defs></svg>';
+var COLORBLIND_FILTERS_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"><defs><filter id="oks-filter-protanopia"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter><filter id="oks-filter-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter><filter id="oks-filter-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter></defs></svg>';
 
 // src/render.ts
 var PRESET_ICON = {
@@ -1468,6 +1468,64 @@ ${s}.oks-a11y-bigtargets summary {
 `;
 }
 
+// src/sheets.ts
+function createSheet(doc, css) {
+  const Sheet = doc.defaultView?.CSSStyleSheet;
+  if (!Sheet || !("adoptedStyleSheets" in doc) || !("replaceSync" in Sheet.prototype)) return null;
+  try {
+    const sheet = new Sheet();
+    sheet.replaceSync(css);
+    return sheet;
+  } catch {
+    return null;
+  }
+}
+var DocumentStyle = class {
+  constructor(id) {
+    this.id = id;
+  }
+  id;
+  sheet = null;
+  doc = null;
+  element = null;
+  css = null;
+  set(doc, css) {
+    if (this.doc !== doc) {
+      this.remove();
+      this.doc = doc;
+    }
+    if (!this.sheet && !this.element) {
+      this.sheet = createSheet(doc, css);
+      if (this.sheet) this.css = css;
+    }
+    if (this.sheet) {
+      if (this.css !== css) this.sheet.replaceSync(css);
+      if (!doc.adoptedStyleSheets.includes(this.sheet)) {
+        doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, this.sheet];
+      }
+    } else {
+      if (!this.element) {
+        this.element = doc.createElement("style");
+        this.element.id = this.id;
+      }
+      this.element.textContent = css;
+      if (!this.element.isConnected) doc.head.appendChild(this.element);
+    }
+    this.css = css;
+  }
+  remove() {
+    const { sheet, doc } = this;
+    if (sheet && doc) {
+      doc.adoptedStyleSheets = doc.adoptedStyleSheets.filter((s) => s !== sheet);
+    }
+    this.element?.remove();
+    this.sheet = null;
+    this.element = null;
+    this.css = null;
+    this.doc = null;
+  }
+};
+
 // src/web-component.ts
 var OBSERVED = [
   "locale",
@@ -1488,14 +1546,10 @@ var STYLE_ID = "oksigenia-access-effects";
 var FILTERS_ID = "oksigenia-access-filters";
 var GUIDE_ID = "oks-reading-guide";
 var MASK_ID = "oks-reading-mask";
+var effectStyle = new DocumentStyle(STYLE_ID);
 function ensureGlobalStyles() {
   if (typeof document === "undefined") return;
-  if (!document.getElementById(STYLE_ID)) {
-    const style = document.createElement("style");
-    style.id = STYLE_ID;
-    style.textContent = EFFECT_CSS;
-    document.head.appendChild(style);
-  }
+  effectStyle.set(document, EFFECT_CSS);
   if (!document.getElementById(FILTERS_ID)) {
     const wrap = document.createElement("div");
     wrap.id = FILTERS_ID;
@@ -1537,26 +1591,31 @@ var OksigeniaAccessPanelElement = class extends HTMLElement {
   /** `initial-state` is read on the first render only: later re-renders
    *  (another attribute changing) must not undo what the visitor did since. */
   _initialStateRead = false;
-  _fxId = `oks-access-fx-${++fxSeq}`;
-  _scopeId = `oks-access-scope-${this._fxId.split("-").pop()}`;
+  /** Set between connectedCallback and disconnectedCallback. When the parser
+   *  upgrades the element, attributeChangedCallback runs once per attribute
+   *  before connectedCallback, already with `isConnected`. */
+  _mounted = false;
+  _seq = ++fxSeq;
+  _fxStyle = new DocumentStyle(`oks-access-fx-${this._seq}`);
+  _scopeStyle = new DocumentStyle(`oks-access-scope-${this._seq}`);
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
   }
   connectedCallback() {
+    this._mounted = true;
     ensureGlobalStyles();
     this.render();
   }
   disconnectedCallback() {
+    this._mounted = false;
     this._controller?.();
     this._controller = null;
-    if (typeof document !== "undefined") {
-      document.getElementById(this._fxId)?.remove();
-      document.getElementById(this._scopeId)?.remove();
-    }
+    this._fxStyle.remove();
+    this._scopeStyle.remove();
   }
   attributeChangedCallback() {
-    if (this.isConnected) this.render();
+    if (this._mounted) this.render();
   }
   /** Imperative API (#2): open / close / toggle the panel from the host.
    *  Useful with `trigger="none"`, where the host drives its own button. */
@@ -1595,39 +1654,29 @@ var OksigeniaAccessPanelElement = class extends HTMLElement {
   /** Inject the per-instance effects-exclude rule (#4): under high-contrast,
    *  drop the destructive filter from selectors the host marks as essential
    *  media (video, canvas, scientific imagery). Grayscale is handled by not
-   *  offering the control (curation), not here. */
+   *  offering the control (curation), not here. The class is doubled so the
+   *  rule outweighs the effect's own `img` rule wherever each one lands. */
   updateEffectsExclude(base) {
     if (typeof document === "undefined") return;
     const sel = (this.getAttribute("effects-exclude") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-    const existing = document.getElementById(this._fxId);
     if (sel.length === 0) {
-      existing?.remove();
+      this._fxStyle.remove();
       return;
     }
-    const style = existing ?? document.createElement("style");
-    if (!existing) {
-      style.id = this._fxId;
-      document.head.appendChild(style);
-    }
     const list = sel.join(", ");
-    style.textContent = `${base}.oks-a11y-contrast :is(${list}), ${base}.oks-a11y-contrast :is(${list}) * { filter: none !important; }`;
+    const on = `${base}.oks-a11y-contrast.oks-a11y-contrast`;
+    this._fxStyle.set(document, `${on} :is(${list}), ${on} :is(${list}) * { filter: none !important; }`);
   }
   /** Inject the per-instance scoped effect CSS (`scope=`): the scopable effects
    *  anchored to the host's container instead of `body`, so several panels
    *  regionalise their own zone without clobbering each other. */
   updateScopeStyle(scope) {
     if (typeof document === "undefined") return;
-    const existing = document.getElementById(this._scopeId);
     if (!scope) {
-      existing?.remove();
+      this._scopeStyle.remove();
       return;
     }
-    const style = existing ?? document.createElement("style");
-    if (!existing) {
-      style.id = this._scopeId;
-      document.head.appendChild(style);
-    }
-    style.textContent = scopedEffectCss(scope);
+    this._scopeStyle.set(document, scopedEffectCss(scope));
   }
   render() {
     const shadow = this.shadowRoot;
@@ -1654,7 +1703,10 @@ var OksigeniaAccessPanelElement = class extends HTMLElement {
       flatLayout: scope != null
       // scoped panels use the flat (no-category) layout
     });
-    shadow.innerHTML = `<style>${PANEL_CSS}${positionCss(position, positionMobile)}</style>${html}`;
+    const css = `${PANEL_CSS}${positionCss(position, positionMobile)}`;
+    const sheet = createSheet(this.ownerDocument, css);
+    shadow.innerHTML = sheet ? html : `<style>${css}</style>${html}`;
+    if (sheet) shadow.adoptedStyleSheets = [sheet];
     const scopeEl = scope ? document.querySelector(scope) : void 0;
     const initialState = this._initialStateRead ? null : parseState(this.getAttribute("initial-state"));
     this._initialStateRead = true;

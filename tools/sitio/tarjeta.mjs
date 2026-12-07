@@ -17,7 +17,7 @@ const display = b64(join(app, 'fuentes', 'red-hat-display.woff2'));
 const texto = b64(join(app, 'fuentes', 'red-hat-text.woff2'));
 
 const TITULARES = {
-  es: { h: 'La rutina que mandas, al ritmo que mandas', p: 'Por un enlace, con una figura en 3D,<br>sin instalar nada' },
+  es: { h: 'La rutina que envías, al ritmo que&nbsp;marcas', p: 'Por un enlace, con una figura en 3D,<br>sin instalar nada' },
   en: { h: 'The routine you set, at the pace you set', p: 'As a link, with a 3D figure,<br>nothing to install' },
 };
 
