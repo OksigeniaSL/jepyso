@@ -106,7 +106,7 @@ function medir() {
     const y = (s.arriba / largo) * medida.alto;
     const k = Math.min(Math.max(0, Math.round((y - CENTRO) / PASO)), Math.floor((medida.alto - CENTRO) / PASO));
     const ya = porPeldano.get(k);
-    if (ya) ya.nombre += ` · ${s.nombre}`;
+    if (ya) ya.nombre += `, ${s.nombre}`;
     else porPeldano.set(k, { ...s, k });
   }
   marcas = [...porPeldano.values()];

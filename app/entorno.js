@@ -212,7 +212,7 @@ export function ayuda() {
     <section class="ayuda-contacto">
       <h3>${t('Contacto')}</h3>
       <p>${t('¿Algo no va como esperabas o tienes una idea? Escríbenos a <a href="mailto:contacto@oksigenia.com">contacto@oksigenia.com</a>.')}</p>
-      <p><a href="${web().privacidad}" target="_blank" rel="noopener">${t('Privacidad')}</a> · <a href="${web().condiciones}" target="_blank" rel="noopener">${t('Condiciones')}</a> · <a href="${web().inicio}" target="_blank" rel="noopener">jepyso.com</a></p>
+      <p class="ayuda-enlaces"><a href="${web().privacidad}" target="_blank" rel="noopener">${t('Privacidad')}</a><a href="${web().condiciones}" target="_blank" rel="noopener">${t('Condiciones')}</a><a href="${web().inicio}" target="_blank" rel="noopener">jepyso.com</a></p>
     </section>`;
 }
 
@@ -683,7 +683,7 @@ function capacidad(lista) {
   const max = limite();
   if (esDePago()) {
     const plan = licenciaActiva() ? t('plan {nombre}', { nombre: nombrePlan(topeLicencia()) }) : t('versión de pago');
-    return `<p class="capacidad${n >= max ? ' llena' : ''}"><span>${t('<b>{n} de {max}</b> personas con ficha · {plan}', { n: Math.min(n, max), max, plan })}${n >= max ? `. ${ampliarPlan()}` : ''}</span></p>`;
+    return `<p class="capacidad${n >= max ? ' llena' : ''}"><span>${t('<b>{n} de {max}</b> personas con ficha, {plan}', { n: Math.min(n, max), max, plan })}${n >= max ? `. ${ampliarPlan()}` : ''}</span></p>`;
   }
   const marcas = Array.from({ length: max }, (_, i) => `<i${i < n ? ' class="usada"' : ''}></i>`).join('');
   const cuantas = { n: Math.min(n, max), max };
@@ -727,7 +727,7 @@ function filaPersona(p) {
   const resumen = p.ultimoResumen ? t('último resumen el {fecha}', { fecha: fechaLarga(p.ultimoResumen) }) : t('sin resúmenes todavía');
   return `<li><a class="persona-fila" href="#persona=${esc(p.id)}">
     <span class="nombre">${esc(nombreDe(p))}</span>
-    <span class="meta">${rutinas} · ${resumen}</span>
+    <span class="meta">${rutinas}, ${resumen}</span>
     ${marcado || callado ? `<span class="marcas">${marcado ? `<span class="chip alta">${t('Pasó de {tope} {dias}', { tope: marcado.tope, dias: listaDias([marcado.f]) })}</span>` : ''}${callado ? `<span class="chip">${tn(callado.dias, '{n} día sin noticias', '{n} días sin noticias')}</span>` : ''}</span>` : ''}
   </a></li>`;
 }
@@ -774,7 +774,7 @@ function seccionCuenta() {
   const quedan = fichasQuedan();
   const cerradas = leerPersonas().filter((p) => !fichaAbierta(p)).length;
   const estado = correo
-    ? `<p class="cuenta-dentro">${t('Con la cuenta <strong>{correo}</strong>', { correo: esc(correo) })}${Number.isInteger(quedan) ? ` · ${quedan === 0 ? t('no le quedan fichas nuevas') : tn(quedan, 'le queda {n} ficha nueva', 'le quedan {n} fichas nuevas')}` : ''}</p>`
+    ? `<p class="cuenta-dentro">${t('Con la cuenta <strong>{correo}</strong>', { correo: esc(correo) })}${Number.isInteger(quedan) ? `, ${quedan === 0 ? t('no le quedan fichas nuevas') : tn(quedan, 'le queda {n} ficha nueva', 'le quedan {n} fichas nuevas')}` : ''}</p>`
     : '<div class="hueco-google"></div>';
   return `<section class="general cuenta-fichas${cerradas && !correo ? ' pide' : ''}">
     <h2>${t('Tus fichas, con tu cuenta de Google')}</h2>
@@ -1057,7 +1057,7 @@ function vistaPersona(id) {
   app.innerHTML = `<div class="personas persona">
     ${barraApp(esc(nombreDe(p)), { volver: '#personas' })}
     <div class="ficha-cabeza">
-      <p>${t('Ficha desde el {fecha} · molestia aceptable {tope}', { fecha: fechaLarga(p.creada), tope })}</p>
+      <p>${t('Ficha desde el {fecha}, molestia aceptable {tope}', { fecha: fechaLarga(p.creada), tope })}</p>
       <div class="botones"><button type="button" class="boton" data-accion="rutina-para">${ICONO.mas}${t('Nueva rutina para {nombre}', { nombre: esc(nombreDe(p)) })}</button></div>
     </div>
     <div class="armar-cuerpo">
@@ -1082,7 +1082,7 @@ function vistaPersona(id) {
         <ul class="rutinas-mandadas">${[...p.rutinas]
           .reverse()
           .map((r) => `<li>
-            <span><strong>${fechaLarga(r.f)}</strong> · ${r.e.map((i) => esc(EJERCICIOS[i] ? t(EJERCICIOS[i].nombre) : i)).join(', ')}</span>
+            <span><strong>${fechaLarga(r.f)}</strong>: ${r.e.map((i) => esc(EJERCICIOS[i] ? t(EJERCICIOS[i].nombre) : i)).join(', ')}</span>
             <span class="botones-fila">
               <button type="button" class="boton fantasma" data-accion="abrir-rutina" data-codigo="${esc(r.codigo)}">${t('Abrir en el constructor')}</button>
               <button type="button" class="boton fantasma" data-accion="copiar-rutina" data-codigo="${esc(r.codigo)}">${t('Copiar enlace')}</button>

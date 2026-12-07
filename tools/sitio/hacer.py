@@ -28,7 +28,7 @@ EMPRESA = {
     'nombre': 'Oksigenia SL',
     'cif': 'B24911489',
     'duns': '473104228',
-    'direccion': 'c/o Lafuente Asesores – Calle Heraclio Sánchez 17 – 38204 – La Laguna – S/C de Tenerife, España',
+    'direccion': 'c/o Lafuente Asesores, Calle Heraclio Sánchez 17, 38204 La Laguna, Santa Cruz de Tenerife, España',
     'registro': 'Inscrita en el Registro Mercantil de Santa Cruz de Tenerife, Hoja TF-76081.',
     'registro_en': 'Registered in the Commercial Registry of Santa Cruz de Tenerife, sheet TF-76081.',
     'correo': 'privacidad@jepyso.com',
@@ -169,7 +169,7 @@ def pagina(lengua, clave, titulo, descripcion, cuerpo, hermana):
     </nav>
     <div class="pie-oksigenia">
       <div class="oksigenia">
-        <a class="oksigenia-marca" href="https://oksigenia.com{'/en' if lengua == 'en' else ''}" aria-label="Oksigenia">{LOGO_OKSIGENIA}<span aria-hidden="true">OKSIGENIA</span></a>
+        <a class="oksigenia-marca" href="https://oksigenia.com{'/en' if lengua == 'en' else ''}" aria-label="Oksigenia">{LOGO_OKSIGENIA}<span aria-hidden="true">Oksigenia</span></a>
         <p class="firma"><a href="https://oksigenia.com{'/en' if lengua == 'en' else ''}">{p['firma']}</a><a href="mailto:{CORREO_OKSIGENIA}">{CORREO_OKSIGENIA}</a><a href="https://checker.oksigenia.com/sello/jepyso.com/">{p['sello']}</a></p>
       </div>
       {redes(lengua)}
@@ -297,44 +297,44 @@ T = {
         'empezar': 'Empezar gratis', 'ver_planes': 'Ver los planes',
         'escena': 'La figura de Jepyso haciendo los ejercicios de una rutina de ejemplo',
         'pasos': [
-            ('01 · Arma', 'Arma la rutina', 'Para fisioterapia, entrenamiento, Educación Física o un centro de mayores, en cualquier sitio. Elige entre más de cien ejercicios, por zona, por músculo o por nombre, con los programas Otago y Vivifrail dentro. Pon las series o las vueltas de un circuito, las repeticiones, cuánto sube, cuánto mantiene, cuánto baja, el lado y la molestia que aceptas. La figura te enseña cómo lo hará.'),
-            ('02 · Envía', 'Envíala por un enlace', 'Por WhatsApp, por Telegram, por correo o con un código QR en la consulta. La rutina va dentro del enlace: la persona solo tiene que abrirlo. No instala nada, no se crea una cuenta y no paga.', 'Quien sabe abrir un WhatsApp sabe abrir su rutina. No hace falta más.'),
-            ('03 · Hace', 'La hace con la figura', 'La figura cumple la pauta: la fase en grande, la cuenta atrás, un sonido y una vibración en cada repetición, y una voz que guía, la de Mira o la de Altair, a elegir. Sin conexión, una vez abierta.'),
-            ('04 · Vuelve', 'Te devuelve lo que hizo', 'Al acabar apunta lo que hizo y la molestia que notó, y te lo envía en otro enlace. Lo ves en su ficha, día a día y semana a semana. Quien no te ha enviado nada en dos semanas te sale a la vista, con el mensaje listo para escribirle.'),
+            ('Arma la rutina', 'Para fisioterapia, entrenamiento, Educación Física o un centro de mayores, en cualquier sitio. Elige entre más de cien ejercicios, por zona, por músculo o por nombre, con los programas Otago y Vivifrail dentro. Pon las series o las vueltas de un circuito, las repeticiones, cuánto sube, cuánto mantiene, cuánto baja, el lado y la molestia que aceptas. La figura te enseña cómo lo hará.'),
+            ('Envíala por un enlace', 'Por WhatsApp, por Telegram, por correo o con un código QR en la consulta. La rutina va dentro del enlace: la persona solo tiene que abrirlo. No instala nada, no se crea una cuenta y no paga.', 'Quien sabe abrir un WhatsApp sabe abrir su rutina. No hace falta más.'),
+            ('La hace con la figura', 'La figura cumple la pauta: la fase en grande, la cuenta atrás, un sonido y una vibración en cada repetición, y una voz que guía, la de Mira o la de Altair, a elegir. Sin conexión, una vez abierta.'),
+            ('Te devuelve lo que hizo', 'Al acabar apunta lo que hizo y la molestia que notó, y te lo envía en otro enlace. Lo ves en su ficha, día a día y semana a semana. Quien no te ha enviado nada en dos semanas te sale a la vista, con el mensaje listo para escribirle.'),
         ],
-        'pauta': {'puente': 'Tu pauta · puente de glúteo · 2 × 10', 'silla': 'Tu pauta · levantarse de la silla · 2 × 8',
-                  'hombro': 'Tu pauta · rotación externa con banda · lado derecho'},
+        'pauta': {'puente': 'Tu pauta: puente de glúteo, 2 × 10', 'silla': 'Tu pauta: levantarse de la silla, 2 × 8',
+                  'hombro': 'Tu pauta: rotación externa con banda, lado derecho'},
         'fase0': 'Sube la cadera', 'sube': 'Sube', 'mantiene': 'Mantiene', 'baja': 'Baja', 'de': 'de', 'girar': ('Gírala con el dedo', 'Gírala con el ratón'),
-        'rutina': 'Rutina de Ana · 3 días a la semana',
-        'filas': [('Levantarse de la silla', '2 × 8 · 2 · 1 · 2 s'), ('Puente de glúteo', '2 × 10 · 2 · 1 · 2 s'), ('Rotación externa con banda', '2 × 12 · lado derecho')],
+        'rutina': 'Rutina de Ana, 3 días a la semana',
+        'filas': [('Levantarse de la silla', '2 × 8, ritmo 2-1-2 s'), ('Puente de glúteo', '2 × 10, ritmo 2-1-2 s'), ('Rotación externa con banda', '2 × 12, lado derecho')],
         'aceptable_txt': 'Molestia aceptable <b>5</b> de 10',
         'mensaje': 'Ana, aquí tienes tu rutina. Ábrela cuando vayas a hacerla:', 'qr': 'O con el QR, en la consulta',
-        'serie': 'Rotación externa con banda · lado derecho', 'serie_cifras': '<b>Serie 1</b> de 2 · <b class="serie-cuenta">1</b> de 12',
+        'serie': 'Rotación externa con banda, lado derecho', 'serie_cifras': '<b>Serie 1</b> de 2, repetición <b class="serie-cuenta">1</b> de 12',
         'voz0': '«Lleva la mano hacia fuera»',
-        'resumen': 'Resumen para Carlos', 'resumen_h': 'Ana ha hecho su rutina 3 veces', 'resumen_baja': 'La molestia bajó de 5 a 2',
+        'resumen_h': 'Ana ha hecho su rutina 3 veces', 'resumen_baja': 'La molestia bajó de 5 a 2',
         'dias': [('Sábado 14', 2), ('Jueves 12', 4), ('Martes 10', 5)],
-        'regla_cab': 'Rutina de Ana · molestia aceptable 5', 'regla_pie': 'A la mañana siguiente: «¿Cómo estaba la zona al levantarte?»',
-        'metodo_e': 'La molestia, con método', 'metodo_h': 'Cada rutina lleva la molestia que aceptas',
+        'regla_cab': 'Rutina de Ana: molestia aceptable hasta 5', 'regla_pie': 'A la mañana siguiente: «¿Cómo estaba la zona al levantarte?»',
+        'metodo_h': 'Cada rutina lleva la molestia que aceptas',
         'metodo_p': 'Pones hasta dónde puede llegar, de 0 a 10. Si la persona la pasa, se le dice y el día te sale marcado. A la mañana siguiente se le pregunta cómo estaba la zona al levantarse. Es el modelo de control del dolor, el más citado para dosificar el ejercicio cuando hay molestia.',
         'regla_aria': 'Escala de molestia de 0 a 10, aceptable hasta 5; el martes llegó a 7 y salió marcado',
-        'aceptable': 'Aceptable', 'hoy': 'Hoy', 'marcado': 'Martes · marcado',
-        'datos_e': 'Tus datos, contigo', 'datos_h': 'Oksigenia no recibe nada',
+        'aceptable': 'Aceptable', 'hoy': 'Hoy', 'marcado': 'Martes, marcado',
+        'datos_h': 'Oksigenia no recibe nada',
         'datos_p': 'Ni la rutina, ni lo que hace la persona, ni sus molestias: Jepyso no tiene servidor de datos.',
         'tu_tel': ('Tu teléfono', 'Tus fichas, y con un plan, también en tu nube'),
         'su_tel': ('Su teléfono', 'Lo que apunta se queda ahí hasta que te lo envía'),
         'ida': 'La rutina, dentro del enlace', 'vuelta': 'Lo que hizo, en otro enlace',
         'nada': '<a href="/privacidad/">Así lo cuenta la política de privacidad.</a>',
         'una_vez': 'una vez',
-        'catalogo_e': 'Lo que hay dentro', 'catalogo_h': 'Más de cien ejercicios, por zonas', 'ejercicios': 'ejercicios',
+        'catalogo_h': 'Más de cien ejercicios, por zonas', 'ejercicios': 'ejercicios',
         'catalogo_p': 'Cada uno con su figura, sus pasos, el error más común y una forma más fácil cuando la hay. Un ejercicio puede servir para varias zonas.',
         'programas': [('Otago', 'Cuatro niveles, de la A a la D: calentamiento, fuerza con tobillera y equilibrio, del que se hace agarrado al más exigente.'),
                       ('Vivifrail', 'Cuatro niveles según el SPPB, de la A a la D: de quien se levanta con mucha ayuda a quien está en buena forma.')],
-        'planes_e': 'Planes', 'planes_h': 'Gratis para empezar. Un solo pago para tu consulta',
+        'planes_h': 'Gratis para empezar. Un solo pago para tu consulta',
         'planes': [('Gratis', '0 €', 5, 'Rutinas por enlace, todas las que quieras, y las fichas de hasta <b>5 personas</b>, en tu teléfono.', 'Empezar gratis', APP, ' secundario'),
                    ('Profesional', '59 €', 50, 'Las fichas de hasta <b>50 personas</b>, en tu nube y en todos tus aparatos.', 'Ver Profesional', '/precios/', ''),
                    ('Centro', '149 €', 300, 'Las fichas de hasta <b>300 personas</b>, en tu nube y en todos tus aparatos.', 'Ver Centro', '/precios/', '')],
         'planes_nota': 'Pago único, de por vida, sin cuotas y con las mejoras incluidas. Para quien hace la rutina, siempre gratis. <a href="/precios/">Todo sobre los planes</a>',
-        'centro': ('En tu centro', 'Dentro de la plataforma del centro', 'Para colegios, universidades y centros de formación: las rutinas, como una actividad más del curso, con su gente y sus grupos.', 'Escríbenos'),
+        'centro': ('Dentro de la plataforma del centro', 'Para colegios, universidades y centros de formación: las rutinas, como una actividad más del curso, con su gente y sus grupos.', 'Escríbenos'),
         'cierre': 'Envía la primera rutina hoy', 'abrir': 'Abrir la app', 'play': 'Descárgala en Google Play',
     },
     'en': {
@@ -345,44 +345,44 @@ T = {
         'empezar': 'Start for free', 'ver_planes': 'See the plans',
         'escena': 'Jepyso’s figure doing the exercises of an example routine',
         'pasos': [
-            ('01 · Build', 'Build the routine', 'For physiotherapy, training, PE or a care home, anywhere. Choose from over a hundred exercises by body area, muscle or name, with the Otago and Vivifrail programmes included. Set the sets or the rounds of a circuit, the repetitions, how long it goes up, holds and comes down, the side and the discomfort you accept. The figure shows you how it will be done.'),
-            ('02 · Send', 'Send it as a link', 'Over WhatsApp, Telegram, email or with a QR code in your practice. The routine travels inside the link: the person only has to open it. Nothing to install, no account to create and nothing to pay.', 'If they can open a WhatsApp message, they can open their routine. That is all it takes.'),
-            ('03 · Do', 'They do it with the figure', 'The figure keeps to your prescription: the phase in large type, the countdown, a sound and a vibration on each repetition, and a voice that guides them. Offline, once opened.'),
-            ('04 · Back', 'What they did comes back to you', 'When they finish, they record what they did and the discomfort they felt, and send it back in another link. You see it in their file, day by day and week by week. Anyone who has sent you nothing in two weeks stands out, with the message ready to write to them.'),
+            ('Build the routine', 'For physiotherapy, training, PE or a care home, anywhere. Choose from over a hundred exercises by body area, muscle or name, with the Otago and Vivifrail programmes included. Set the sets or the rounds of a circuit, the repetitions, how long it goes up, holds and comes down, the side and the discomfort you accept. The figure shows you how it will be done.'),
+            ('Send it as a link', 'Over WhatsApp, Telegram, email or with a QR code in your practice. The routine travels inside the link: the person only has to open it. Nothing to install, no account to create and nothing to pay.', 'If they can open a WhatsApp message, they can open their routine. That is all it takes.'),
+            ('They do it with the figure', 'The figure keeps to your prescription: the phase in large type, the countdown, a sound and a vibration on each repetition, and a voice that guides them. Offline, once opened.'),
+            ('What they did comes back to you', 'When they finish, they record what they did and the discomfort they felt, and send it back in another link. You see it in their file, day by day and week by week. Anyone who has sent you nothing in two weeks stands out, with the message ready to write to them.'),
         ],
-        'pauta': {'puente': 'Your prescription · glute bridge · 2 × 10', 'silla': 'Your prescription · sit to stand · 2 × 8',
-                  'hombro': 'Your prescription · external rotation with a band · right side'},
+        'pauta': {'puente': 'Your prescription: glute bridge, 2 × 10', 'silla': 'Your prescription: sit to stand, 2 × 8',
+                  'hombro': 'Your prescription: external rotation with a band, right side'},
         'fase0': 'Lift your hips', 'sube': 'Up', 'mantiene': 'Hold', 'baja': 'Down', 'de': 'of', 'girar': ('Turn it with your finger', 'Turn it with your mouse'),
-        'rutina': 'Ana’s routine · 3 days a week',
-        'filas': [('Sit to stand', '2 × 8 · 2 · 1 · 2 s'), ('Glute bridge', '2 × 10 · 2 · 1 · 2 s'), ('External rotation with a band', '2 × 12 · right side')],
+        'rutina': 'Ana’s routine, 3 days a week',
+        'filas': [('Sit to stand', '2 × 8, tempo 2-1-2 s'), ('Glute bridge', '2 × 10, tempo 2-1-2 s'), ('External rotation with a band', '2 × 12, right side')],
         'aceptable_txt': 'Acceptable discomfort <b>5</b> out of 10',
         'mensaje': 'Ana, here’s your routine. Open it when you’re ready to do it:', 'qr': 'Or with the QR code, in your practice',
-        'serie': 'External rotation with a band · right side', 'serie_cifras': '<b>Set 1</b> of 2 · <b class="serie-cuenta">1</b> of 12',
+        'serie': 'External rotation with a band, right side', 'serie_cifras': '<b>Set 1</b> of 2, rep <b class="serie-cuenta">1</b> of 12',
         'voz0': '“Take your hand out to the side”',
-        'resumen': 'Summary for Carlos', 'resumen_h': 'Ana has done her routine 3 times', 'resumen_baja': 'Her discomfort went down from 5 to 2',
+        'resumen_h': 'Ana has done her routine 3 times', 'resumen_baja': 'Her discomfort went down from 5 to 2',
         'dias': [('Saturday 14', 2), ('Thursday 12', 4), ('Tuesday 10', 5)],
-        'regla_cab': 'Ana’s routine · acceptable discomfort 5', 'regla_pie': 'The next morning: “How did the area feel when you got up?”',
-        'metodo_e': 'Discomfort, with a method', 'metodo_h': 'Each routine carries the discomfort you accept',
+        'regla_cab': 'Ana’s routine: acceptable discomfort up to 5', 'regla_pie': 'The next morning: “How did the area feel when you got up?”',
+        'metodo_h': 'Each routine carries the discomfort you accept',
         'metodo_p': 'You set how far it may go, from 0 to 10. If the person goes past it, they are told and the day is flagged for you. The next morning they are asked how the area felt when they got up. It is the pain-monitoring model, the most cited for dosing exercise when there is discomfort.',
         'regla_aria': 'Discomfort scale from 0 to 10, acceptable up to 5; on Tuesday it reached 7 and was flagged',
-        'aceptable': 'Acceptable', 'hoy': 'Today', 'marcado': 'Tuesday · flagged',
-        'datos_e': 'Your data stays with you', 'datos_h': 'Oksigenia receives nothing',
+        'aceptable': 'Acceptable', 'hoy': 'Today', 'marcado': 'Tuesday, flagged',
+        'datos_h': 'Oksigenia receives nothing',
         'datos_p': 'Not the routine, not what the person does, not their discomfort: Jepyso has no data server.',
         'tu_tel': ('Your phone', 'Your files, and with a plan, in your own cloud too'),
         'su_tel': ('Their phone', 'What they record stays there until they send it to you'),
         'ida': 'The routine, inside the link', 'vuelta': 'What they did, in another link',
         'nada': '<a href="/en/privacy/">This is how our privacy policy puts it.</a>',
         'una_vez': 'once',
-        'catalogo_e': 'What is inside', 'catalogo_h': 'Over a hundred exercises, by area', 'ejercicios': 'exercises',
+        'catalogo_h': 'Over a hundred exercises, by area', 'ejercicios': 'exercises',
         'catalogo_p': 'Each with its figure, its steps, the most common mistake and an easier way when there is one. An exercise can serve more than one area.',
         'programas': [('Otago', 'Four levels, from A to D: warm-up, strength with an ankle weight and balance, from holding on to the most demanding.'),
                       ('Vivifrail', 'Four levels by SPPB score, from A to D: from those who need a lot of help to stand up to those in good shape.')],
-        'planes_e': 'Plans', 'planes_h': 'Free to start. One payment for your practice',
+        'planes_h': 'Free to start. One payment for your practice',
         'planes': [('Free', '€0', 5, 'Routines as links, as many as you like, and the files of up to <b>5 people</b>, on your phone.', 'Start for free', APP, ' secundario'),
                    ('Professional', '€59', 50, 'The files of up to <b>50 people</b>, in your own cloud and on all your devices.', 'See Professional', '/en/pricing/', ''),
                    ('Centre', '€149', 300, 'The files of up to <b>300 people</b>, in your own cloud and on all your devices.', 'See Centre', '/en/pricing/', '')],
         'planes_nota': 'One payment, for life, no subscription, updates included. For the person doing the routine, always free. <a href="/en/pricing/">Everything about the plans</a>',
-        'centro': ('In your organisation', 'Inside your organisation’s platform', 'For schools, universities and training centres: routines as one more activity of the course, with its people and its groups.', 'Write to us'),
+        'centro': ('Inside your organisation’s platform', 'For schools, universities and training centres: routines as one more activity of the course, with its people and its groups.', 'Write to us'),
         'cierre': 'Send your first routine today', 'abrir': 'Open the app', 'play': 'Get it on Google Play',
     },
 }
@@ -392,10 +392,9 @@ def inicio(lengua):
     t = T[lengua]
     pasos = ''.join(f'''
       <div class="paso" data-paso="{n}"{' id="como"' if n == 1 else ''}>
-        <p class="etiqueta">{e(et)}</p>
         <h2>{e(h)}</h2>
         <p>{e(p)}</p>{f'{chr(10)}        <p class="paso-nota">{e(nota[0])}</p>' if nota else ''}
-      </div>''' for n, (et, h, p, *nota) in enumerate(t['pasos'], 1))
+      </div>''' for n, (h, p, *nota) in enumerate(t['pasos'], 1))
     traducir = (lambda x: INGLES_EJ.get(x, x)) if lengua == 'en' else (lambda x: x)
     zonas = ''.join(f'''
         <div class="zona"><h3>{e(traducir(etiqueta))}</h3><p class="etiqueta">{n} {t['ejercicios']}</p>
@@ -425,7 +424,7 @@ def inicio(lengua):
           <p class="fase">{e(t['fase0'])}</p>
           <p class="etiqueta cuenta"><b>1</b> {t['de']} 10</p>
           <div class="tempo"><span class="t2"><b>{t['sube']}</b> 2 s</span><span class="t1"><b>{t['mantiene']}</b> 1 s</span><span class="t2"><b>{t['baja']}</b> 2 s</span><span class="t1 reposo"></span><i class="tempo-cursor"></i></div>
-          <p class="etiqueta tempo-texto">{t['sube']} 2 s · {t['mantiene'].lower()} 1 s · {t['baja'].lower()} 2 s</p>
+          <p class="etiqueta tempo-texto">{t['sube']} 2 s, {t['mantiene'].lower()} 1 s, {t['baja'].lower()} 2 s</p>
         </div>
         <p class="capa girar etiqueta" data-en="0" aria-hidden="true"><span class="girar-dedo">{e(t['girar'][0])}</span><span class="girar-raton">{e(t['girar'][1])}</span></p>
         <div class="capa rutina" data-en="1" aria-hidden="true">
@@ -443,7 +442,6 @@ def inicio(lengua):
           <p class="voces"><span class="activa">Mira</span><span>Altair</span></p>
         </div>
         <div class="capa resumen" data-en="4" aria-hidden="true">
-          <p class="etiqueta">{e(t['resumen'])}</p>
           <h3>{e(t['resumen_h'])}</h3>
           <p class="baja">{e(t['resumen_baja'])}</p>
           <ul>{dias}</ul>
@@ -451,7 +449,6 @@ def inicio(lengua):
       </div>
     </section>
     <section class="bloque-sala catalogo">
-      <p class="etiqueta">{e(t['catalogo_e'])}</p>
       <h2>{e(t['catalogo_h'])}</h2>
       <p>{e(t['catalogo_p'])}</p>
       <div class="zonas">{zonas}
@@ -461,7 +458,6 @@ def inicio(lengua):
     </section>
     <section class="bloque-sala metodo">
       <div>
-        <p class="etiqueta">{e(t['metodo_e'])}</p>
         <h2>{e(t['metodo_h'])}</h2>
         <p>{e(t['metodo_p'])}</p>
       </div>
@@ -477,7 +473,6 @@ def inicio(lengua):
       </div>
     </section>
     <section class="bloque-sala datos">
-      <p class="etiqueta">{e(t['datos_e'])}</p>
       <h2>{e(t['datos_h'])}</h2>
       <p class="datos-entrada">{e(t['datos_p'])}</p>
       <div class="viaje">
@@ -489,14 +484,13 @@ def inicio(lengua):
       <p class="nada">{t['nada']}</p>
     </section>
     <section class="bloque-sala planes" id="planes">
-      <p class="etiqueta">{e(t['planes_e'])}</p>
       <h2>{e(t['planes_h'])}</h2>
       <div class="planes-tres">{planes}
       </div>
       <p class="planes-nota">{t['planes_nota']}</p>
     </section>
     <section class="bloque-sala donde">
-      <div class="tesela"><p class="etiqueta">{e(c[0])}</p><h3>{e(c[1])}</h3><p>{e(c[2])}</p><a class="boton secundario" href="mailto:contacto@oksigenia.com">{e(c[3])}</a></div>
+      <div class="tesela"><h3>{e(c[0])}</h3><p>{e(c[1])}</p><a class="boton secundario" href="mailto:contacto@oksigenia.com">{e(c[2])}</a></div>
     </section>
     <section class="sala-cierre">
       <h2>{e(t['cierre'])}</h2>

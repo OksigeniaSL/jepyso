@@ -41,13 +41,13 @@ const limpiar = (s) => normal(s)
   .replace(/Español/g, ' ');
 
 // The exercise texts, longest first, so a long one is taken out before a short one inside it. One counts only as a
-// whole piece of the line (between its ends or the separators the screens put around them: «Puente de glúteo · Lado
-// derecho», «Serie 1 de 2 · banda roja», «Mantén 3»): a phase word inside a sentence of the screens («Ida en 2 s, mantén
-// 1 s…») is the screens' sentence, not exercise content.
+// whole piece of the line (between its ends or the separators the screens put around them: «Puente de glúteo, lado
+// derecho», «Serie 1 de 2, banda roja», «De pie. Sin material», «Mantén 3»): a phase word inside a sentence of the
+// screens («Ida en 2 s, mantén 1 s…») is the screens' sentence, not exercise content.
 const aqui = dirname(fileURLToPath(import.meta.url));
 const EJERCICIO = [...new Set(JSON.parse(readFileSync(join(aqui, '..', 'tools', 'idiomas', 'textos-ejercicios.json'), 'utf8'))
   .map((x) => normal(x.es).toLowerCase()).filter(Boolean))].sort((a, b) => b.length - a.length);
-const ANTES = /(^|[·,;:—–(«"'¿¡]\s*)$/;
+const ANTES = /(^|[·,;:.—–(«"'¿¡]\s*)$/;
 const DESPUES = /^(\s*$|\s*[·,;:.—–)»"'!?]|\s+\d|\s+(in|en)\s+\d)/i;
 // A line without its exercise texts: what is left is the screens' own.
 function sinEjercicios(linea) {

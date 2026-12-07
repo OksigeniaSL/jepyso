@@ -544,7 +544,7 @@ function filaBiblioteca(id, b) {
   return `<li class="biblio-fila ${id === b.activo && !dentro && b.mirado ? 'activo' : ''}" data-id="${id}">
     <button type="button" class="biblio-ver" data-accion="ver">
       <span class="biblio-poster"><img src="${poster(id, b.cuerpo)}" alt="" width="96" height="72" loading="lazy" decoding="async"></span>
-      <span class="titulo"><h3>${esc(t(def.nombre))}</h3><span class="biblio-meta">${esc(t(def.posicion))} · ${esc(t(def.material))}${musculos ? ` · ${musculos}` : ''}</span></span>
+      <span class="titulo"><h3>${esc(t(def.nombre))}</h3><span class="biblio-meta">${esc(t(def.posicion))}. ${esc(t(def.material))}${musculos ? `. ${musculos}` : ''}</span></span>
     </button>
     ${
       dentro
@@ -731,8 +731,8 @@ function vistaArmar() {
 
   const resumenCorto = () => {
     if (!b.orden.length) return t('Elige al menos un ejercicio');
-    const vueltas = b.vueltas ? ` · ${tn(b.vueltas, 'circuito de {n} vuelta', 'circuito de {n} vueltas')}` : '';
-    return `${tn(b.orden.length, '{n} ejercicio', '{n} ejercicios')}${vueltas} · ${minutos(duracionBorrador(b))}`;
+    const vueltas = b.vueltas ? `, ${tn(b.vueltas, 'circuito de {n} vuelta', 'circuito de {n} vueltas')}` : '';
+    return `${tn(b.orden.length, '{n} ejercicio', '{n} ejercicios')}${vueltas}, ${minutos(duracionBorrador(b))}`;
   };
 
   function pintar() {
@@ -1409,7 +1409,7 @@ async function vistaRutina(codigo) {
     if (!sitio) return;
     // The last days, each with «Corregir»; and a session done without the app can be noted too.
     const recientes = hist.map((d, k) => ({ d, k })).slice(-7).reverse();
-    const fila = ({ d, k }) => `<li><span>${esc(fechaCorta(d.f))}${d.h ? ` · ${esc(d.h)}` : ''}${d.sinApp ? ` · ${t('sin la app')}` : ''}</span>
+    const fila = ({ d, k }) => `<li><span>${esc(fechaCorta(d.f))}${d.h ? `, ${esc(d.h)}` : ''}${d.sinApp ? `, ${t('sin la app')}` : ''}</span>
         <button type="button" class="enlace" data-r="corregir" data-k="${k}">${t('Corregir')}</button></li>`;
     const enviar = tarjetaEnviar(r, quien);
     sitio.innerHTML = `<section class="tarjeta mandar-hecho" aria-labelledby="mandar-titulo">
@@ -1456,13 +1456,13 @@ async function vistaRutina(codigo) {
             // The still of the exercise, of their figure and their side (the left side, in mirror), and in words what to
             // do: how many, at what rhythm with the exercise's own verbs, with what. No curve: that is the professional's.
             const material = [banda ? `<span class="con-banda">${muestraBanda(banda)}${esc(t(banda.nombre))}</span>` : def.material !== 'Sin material' ? esc(t(def.material)) : '', def.unLado && LADOS[e.l] ? esc(t(LADOS[e.l])) : '']
-              .filter(Boolean).join(' · ');
+              .filter(Boolean).join('. ');
             return `<article class="tarjeta tarjeta-ejercicio" data-i="${e.i}" data-t="${e.t.join(',')}">
               <div class="tarjeta-cabeza">
                 <span class="tarjeta-poster"><img src="${poster(e.i, r.c, banda?.clave)}" alt="" width="112" height="84" decoding="async"${e.l === 'izq' ? ' class="espejo"' : ''}></span>
                 <div>
                   <h3>${esc(t(def.nombre))}</h3>
-                  <p class="tarjeta-dosis num">${circuito ? cuentaUnidad(def, e.r) : `${tn(e.s, '{n} serie', '{n} series')} · ${cuentaUnidad(def, e.r)}`}</p>
+                  <p class="tarjeta-dosis num">${circuito ? cuentaUnidad(def, e.r) : `${tn(e.s, '{n} serie', '{n} series')}, ${cuentaUnidad(def, e.r)}`}</p>
                 </div>
               </div>
               <p class="tarjeta-pauta">${esc(textoTempo(e.t))}</p>
@@ -1479,7 +1479,7 @@ async function vistaRutina(codigo) {
       </section>
       <footer class="pie pie-fijo">
         ${ejercicios[0] ? `<span class="pie-poster" aria-hidden="true"><img src="${poster(ejercicios[0].i, r.c, bandaDe(EJERCICIOS[ejercicios[0].i], ejercicios[0].b)?.clave)}" alt="" width="112" height="84" decoding="async"${ejercicios[0].l === 'izq' ? ' class="espejo"' : ''}></span>` : ''}
-        <p class="pie-resumen num">${tn(ejercicios.length, '{n} ejercicio', '{n} ejercicios')}${circuito ? ` · ${tn(r.k, 'circuito de {n} vuelta', 'circuito de {n} vueltas')}` : ''} · ${minutos(totalSeg)}</p>
+        <p class="pie-resumen num">${tn(ejercicios.length, '{n} ejercicio', '{n} ejercicios')}${circuito ? `, ${tn(r.k, 'circuito de {n} vuelta', 'circuito de {n} vueltas')}` : ''}, ${minutos(totalSeg)}</p>
         ${(() => {
           const c = enCurso();
           return c
@@ -1637,12 +1637,12 @@ async function vistaRutina(codigo) {
   // «Ejercicio 2 de 7», and in a circuit, the round first.
   const enQueVamos = (e) => {
     const ejercicio = t('Ejercicio {n} de {total}', { n: ejercicios.indexOf(e) + 1, total: ejercicios.length });
-    return circuito ? `${t('Vuelta {n} de {total}', { n: sesion.serie + 1, total: r.k })} · ${ejercicio}` : ejercicio;
+    return circuito ? `${t('Vuelta {n} de {total}', { n: sesion.serie + 1, total: r.k })}. ${ejercicio}` : ejercicio;
   };
   // Under the name: the set, and the band to use when the professional said its colour.
   const subtitulo = (e, serie) => {
     const banda = bandaDe(EJERCICIOS[e.i], e.b);
-    return `${circuito ? t('Vuelta {n} de {total}', { n: serie, total: r.k }) : t('Serie {n} de {total}', { n: serie, total: e.s })}${banda ? ` · ${t(banda.nombre).toLowerCase()}` : ''}`;
+    return `${circuito ? t('Vuelta {n} de {total}', { n: serie, total: r.k }) : t('Serie {n} de {total}', { n: serie, total: e.s })}${banda ? `, ${t(banda.nombre).toLowerCase()}` : ''}`;
   };
 
   async function prepararSerie() {
@@ -2027,7 +2027,7 @@ async function vistaRutina(codigo) {
     const cabeza = `<div class="valorar-cabeza"><span class="tarjeta-poster">${lado(items[0].c)}</span>
       <div><h3>${t('Hecho')}</h3><p class="num">${circuito
         ? dosLados ? tn(e.s, '{n} vuelta de cada lado', '{n} vueltas de cada lado') : tn(e.s, '{n} vuelta', '{n} vueltas')
-        : dosLados ? tn(e.s, '{n} serie de cada lado', '{n} series de cada lado') : tn(e.s, '{n} serie', '{n} series')} · ${cuentaUnidad(def, e.r)}</p></div></div>`;
+        : dosLados ? tn(e.s, '{n} serie de cada lado', '{n} series de cada lado') : tn(e.s, '{n} serie', '{n} series')}, ${cuentaUnidad(def, e.r)}</p></div></div>`;
     let cuerpo = '';
     let pie = '';
     if (sesion.paso === 'reps') {
@@ -2049,7 +2049,7 @@ async function vistaRutina(codigo) {
       cuerpo = `<p class="valorar-hecho">${todas ? fraseUnidad(def, 'todas') : fraseUnidad(def, 'menos')} <button type="button" class="enlace" data-r="menos">${t('Cambiar')}</button></p>
         <section class="valorar-paso" aria-labelledby="v-molestia"><h4 class="pregunta" id="v-molestia" tabindex="-1">${t('¿Cuánta molestia notaste?')}</h4>
         <div class="escala" role="group" aria-labelledby="v-molestia">${Array.from({ length: 11 }, (_, n) => `<button type="button" data-r="molestia" data-v="${n}" aria-pressed="${sesion.molestia[e.i] === n}" class="num">${n}</button>`).join('')}</div>
-        <div class="escala-pie"><span>${t('0 · nada')}</span><span>${t('10 · mucha')}</span></div>
+        <div class="escala-pie"><span>${t('0: nada')}</span><span>${t('10: mucha')}</span></div>
         <p class="aviso-molestia" aria-live="polite"></p></section>
         ${extraValorar(e)}`;
       pie = `<button type="button" class="boton" data-r="continuar"${marcada ? '' : ' aria-disabled="true"'} data-seguir="${seguir}">${marcada ? seguir : t('Marca tu molestia para seguir')}</button>
@@ -2115,7 +2115,7 @@ async function vistaRutina(codigo) {
     dialogo.className = 'hoja hoja-corregir';
     dialogo.setAttribute('aria-labelledby', 'corregir-titulo');
     const pintar = () => {
-      const nombre = (x) => `${esc(EJERCICIOS[x.i] ? t(EJERCICIOS[x.i].nombre) : x.i)}${EJERCICIOS[x.i]?.unLado && x.l ? ` · ${t(LADOS[x.l]).toLowerCase()}` : ''}`;
+      const nombre = (x) => `${esc(EJERCICIOS[x.i] ? t(EJERCICIOS[x.i].nombre) : x.i)}${EJERCICIOS[x.i]?.unLado && x.l ? `, ${t(LADOS[x.l]).toLowerCase()}` : ''}`;
       const serie = (n) => t('Serie {n}', { n });
       dialogo.innerHTML = `<h2 id="corregir-titulo" tabindex="-1">${nuevo ? t('Apuntar una vez sin la app') : t('Corregir el {fecha}', { fecha: esc(fechaCorta(dia.f)) })}</h2>
         ${nuevo ? `<div class="segmentos" role="group" aria-label="${t('Qué día')}"><button type="button" data-c="dia" data-v="${diaDeSesion(ahora)}" aria-pressed="${dia.f === diaDeSesion(ahora)}">${t('Hoy')}</button><button type="button" data-c="dia" data-v="${ayer}" aria-pressed="${dia.f === ayer}">${t('Ayer')}</button></div>` : ''}
@@ -2412,7 +2412,7 @@ function pintarDia(dia, tope) {
   const fecha = new Date(dia.f + 'T12:00:00');
   const titulo = new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'long' }).format(fecha);
   const marcado = diaMarcado(dia, tope);
-  return `<article class="tarjeta dia ${marcado ? 'marcado' : ''}"><h3>${titulo.charAt(0).toUpperCase() + titulo.slice(1)}${dia.h ? ` · ${esc(dia.h)}` : ''}${
+  return `<article class="tarjeta dia ${marcado ? 'marcado' : ''}"><h3>${titulo.charAt(0).toUpperCase() + titulo.slice(1)}${dia.h ? `, ${esc(dia.h)}` : ''}${
     marcado ? ` <span class="marca-dia">${t('Pasa de {tope}', { tope })}</span>` : ''
   }</h3>
     ${dia.e
@@ -2421,7 +2421,7 @@ function pintarDia(dia, tope) {
         if (!def) return '';
         const bien = x.p.every((v) => v >= x.r);
         return `<div class="hecho">
-          <span class="nombre">${esc(t(def.nombre))}${def.unLado ? ` · ${t(LADOS[x.l]).toLowerCase()}` : ''}</span>
+          <span class="nombre">${esc(t(def.nombre))}${def.unLado ? `, ${t(LADOS[x.l]).toLowerCase()}` : ''}</span>
           ${typeof x.m === 'number' ? `<span class="chip ${pasaDelTope(x.m, tope) ? 'alta' : ''}">${t('Molestia {v}/10', { v: x.m })}</span>` : '<span></span>'}
           <div class="barra-series">${x.p.map((v) => `<span class="${v < x.r ? 'corta' : ''}" title="${t('{n} de {total}', { n: esc(v), total: esc(x.r) })}"></span>`).join('')}</div>
           ${x.c === 'cuesta' ? `<span class="chip">${t('Costó')}</span>` : x.c === 'no' ? `<span class="chip alta">${t('No se pudo hacer')}</span>` : ''}
@@ -2577,7 +2577,7 @@ function vistaPlantillas() {
       ? lista.map((p, i) => `<li class="plantilla-fila">
           <button type="button" class="plantilla-usar" data-accion="usar" data-i="${i}">
             <span class="nombre">${esc(p.nombre)}</span>
-            <span class="meta">${tn(p.orden.length, '{n} ejercicio', '{n} ejercicios')} · ${p.orden.map((id) => esc(EJERCICIOS[id] ? t(EJERCICIOS[id].nombre) : id)).join(', ')}</span>
+            <span class="meta">${tn(p.orden.length, '{n} ejercicio', '{n} ejercicios')}: ${p.orden.map((id) => esc(EJERCICIOS[id] ? t(EJERCICIOS[id].nombre) : id)).join(', ')}</span>
           </button>
           <button type="button" class="plantilla-quitar" data-accion="quitar" data-i="${i}" aria-label="${t('Borrar la plantilla {nombre}', { nombre: esc(p.nombre) })}">${ICONO.cerrar}</button>
         </li>`).join('')
@@ -2593,7 +2593,7 @@ function vistaPlantillas() {
         <ul class="lista-plantillas-app">${PROGRAMAS.map((p) => `<li class="plantilla-fila">
           <button type="button" class="plantilla-usar" data-accion="programa" data-id="${esc(p.id)}">
             <span class="nombre">${esc(t(p.nombre))}</span>
-            <span class="meta">${esc(t(p.descripcion))} · ${tn(p.orden.length, '{n} ejercicio', '{n} ejercicios')}</span>
+            <span class="meta">${esc(t(p.descripcion))}. ${tn(p.orden.length, '{n} ejercicio', '{n} ejercicios')}</span>
           </button>
         </li>`).join('')}</ul>
       </section>` : ''}

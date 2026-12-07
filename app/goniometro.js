@@ -11,13 +11,13 @@ const PALABRAS = { flexion: 'flexión', extension: 'extensión', rotacion: 'rota
 const REPOSO_S = 1;
 const R = 64;
 
-// «rodilla_derecha_flexion» → «Rodilla · flexión». The movement is translated whole («rotación externa», «external
+// «rodilla_derecha_flexion» → «Rodilla: flexión». The movement is translated whole («rotación externa», «external
 // rotation»): each language puts its words in its own order.
 function articulacion(clave) {
   const p = clave.split('_');
   const conLado = p[1] === 'izquierda' || p[1] === 'derecha';
   const mov = p.slice(conLado ? 2 : 1).map((x) => PALABRAS[x] || x).join(' ');
-  return `${t(ZONAS[p[0]] || p[0])} · ${t(mov)}`;
+  return `${t(ZONAS[p[0]] || p[0])}: ${t(mov)}`;
 }
 
 const medidas = new Map();

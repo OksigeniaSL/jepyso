@@ -361,6 +361,7 @@ a.boton { text-decoration: none; }
    from 900 px (a 1920×1080 screen at double density is 960×540), where «Ponerla en pantalla grande» goes in the panel. */
 @media (min-width: 980px), (min-width: 900px) and (orientation: landscape) {
   .rutina.rutina-intro {
+    /* huella pedida: es el ancho de la rejilla entera de la portada de la rutina (saludo, lista y panel), no el de un texto */
     max-width: 1180px; margin: 0 auto; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto 1fr;
     grid-template-areas: "saludo panel" "lista panel"; column-gap: 28px; padding: 0 24px;
   }
@@ -418,7 +419,7 @@ a.boton { text-decoration: none; }
 .prepara-titulo { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 .prepara-partida { margin: 0; font-size: 18px; line-height: 1.45; color: var(--tinta); }
 .prepara-material { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 18px; }
-.prepara-material span { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-suave); }
+.prepara-material span { font-size: 13px; font-weight: 600; color: var(--tinta-suave); }
 .prepara-material .muestra-banda { width: 28px; height: 12px; }
 .prepara-botones { position: sticky; bottom: calc(-18px - env(safe-area-inset-bottom)); display: grid; gap: 8px; margin: 0 -20px calc(-18px - env(safe-area-inset-bottom)); padding: 10px 20px calc(18px + env(safe-area-inset-bottom)); background: var(--fondo); }
 .prepara-botones .boton { width: 100%; min-height: 56px; font-size: 18px; }
@@ -480,7 +481,7 @@ a.boton { text-decoration: none; }
 .dos-botones { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .dos-botones .boton { min-height: 64px; font-size: 18px; padding: 0 12px; }
 .series-lado { display: grid; }
-.series-lado h5 { margin: 10px 0 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-suave); }
+.series-lado h5 { margin: 10px 0 2px; font-size: 13px; font-weight: 600; color: var(--tinta-suave); }
 .serie-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; border-bottom: 1px solid var(--linea); font-size: 18px; }
 .serie-fila .paso { height: 50px; }
 .serie-fila .paso button { width: 54px; height: 48px; font-size: 24px; }
@@ -539,7 +540,7 @@ a.boton { text-decoration: none; }
 .manana .boton.fantasma { justify-self: start; padding: 0 4px; min-height: 40px; }
 .manana .apuntado { color: var(--tinta); }
 .aviso-molestia { margin: 0; min-height: 1.4em; font-size: 15px; color: var(--tinta); font-weight: 600; }
-.dia.marcado { border-color: var(--tinta); box-shadow: inset 4px 0 0 var(--tinta); }
+.dia.marcado { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta); }
 .marca-dia { color: var(--tinta); font-weight: 700; white-space: nowrap; }
 .manana-linea {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px;
@@ -579,7 +580,7 @@ a.boton { text-decoration: none; }
 .biblio-lista { position: relative; list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
 .biblio-grupo {
   display: flex; justify-content: space-between; gap: 12px; padding: 14px 0 6px; border-top: 1px solid var(--linea);
-  font-size: 12px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-suave);
+  font-size: 13px; font-weight: 650; color: var(--tinta-suave);
 }
 .biblio-grupo:first-child { border-top: 0; padding-top: 4px; }
 .biblio-grupo + .biblio-fila { border-top: 0; }
@@ -738,6 +739,8 @@ a.boton { text-decoration: none; }
    Only on the builder: the labels of a drawing, its registration marks, the figures in mono, the goniometer and the
    path of the movement. */
 .rutina-armada > h2, .biblioteca h2, .plantillas h2, .general > h2, .vista > h2, .lo-hecho > h2, .primer-uso > h2 {
+  /* huella pedida: el rótulo de un plano del estudio de escayola, en mono y con su regla debajo (la identidad que eligió
+     Enrique el 11-11-2026); solo en las secciones del profesional */
   font-family: var(--letra-cifras); font-size: 12.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--tinta-suave); padding-bottom: 9px;
   background: repeating-linear-gradient(90deg, var(--grafito-fino) 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat,
@@ -785,7 +788,7 @@ a.boton { text-decoration: none; }
 .gonio-eje { fill: var(--fondo); stroke: var(--tinta); stroke-width: 1.6; }
 .gonio-lectura { display: grid; gap: 2px; }
 .gonio-grados { font-family: var(--letra-cifras); font-size: 34px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
-.gonio-que { font-family: var(--letra-cifras); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tinta-suave); }
+.gonio-que { font-family: var(--letra-cifras); font-size: 13px; color: var(--tinta-suave); }
 .gonio-rango { font-family: var(--letra-cifras); font-size: 13px; color: var(--tinta-suave); }
 
 /* The path of the movement (recorrido.js), over the builder's figure, in graphite. */
@@ -794,7 +797,7 @@ a.boton { text-decoration: none; }
 .recorrido-puntos circle { fill: var(--tinta); fill-opacity: 0.7; }
 .recorrido-estela polyline { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .recorrido-vivo { fill: var(--fondo); stroke: var(--tinta); stroke-width: 1.6; }
-.recorrido-nombre { fill: var(--tinta); font-family: var(--letra-cifras); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.recorrido-nombre { fill: var(--tinta); font-family: var(--letra-cifras); font-size: 11.5px; font-weight: 500; }
 
 /* ---------- The person: bigger, with more contrast, and without the professional's marks ---------- */
 .rutina, .jugador { --tinta-suave: #41484c; --linea: #a9b0b1; font-size: 18px; }
@@ -846,13 +849,14 @@ a.boton { text-decoration: none; }
 }
 /* A routine sent with nothing back yet, in the first two weeks: a quiet card at the top of the file, with the message
    ready. The tab of Personas carries how many there are. */
-.sin-noticias { border-left: 3px solid var(--tinta); }
+.sin-noticias { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta); }
 /* Inside a Moodle course (moodle.js): whether what was done reached the course, and the teacher's preview. */
 .moodle-estado { margin: 0; min-height: 1.4em; color: var(--tinta-suave); font-size: 15px; }
 .moodle-estado[data-estado="pendiente"] { color: var(--tinta); font-weight: 600; }
-.moodle-aviso { margin: 8px 0 0; padding-left: 10px; border-left: 3px solid var(--tinta); color: var(--tinta); font-weight: 600; }
+.moodle-aviso { margin: 8px 0 0; color: var(--tinta); font-weight: 600; }
 .mandar-hecho > a.boton { justify-self: start; }
 .moodle-cerrar { margin: 0; color: var(--tinta-suave); font-size: 15px; }
+.ayuda-enlaces { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 /* The voice that guides: a woman's, a man's or none (voz.js). */
 .voz-elegir .segmentos { display: flex; width: 100%; }
 .voz-elegir .segmentos button { flex: 1 1 0; }
@@ -1205,7 +1209,10 @@ body.pro .nueva-version { top: calc(64px + env(safe-area-inset-top)); }
   }
 }
 .ejercicio.recien { animation: recien 1.4s ease; }
-@keyframes hoja-sube { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hoja-sube {
+  /* huella pedida: la hoja de abajo sube desde el borde de la pantalla, que es de donde sale */
+  from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; }
+}
 @keyframes recien { 0%, 35% { box-shadow: 0 0 0 3px var(--tinta); } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) {
   .armar.biblio-abierta .biblioteca, .ejercicio.recien { animation: none; }
